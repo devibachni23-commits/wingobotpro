@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ─── PRIMARY SEO META TAGS ─── -->
+    <title>WinGo Bot Pro – Live AI Prediction, Color &amp; Big/Small Pattern Analyzer</title>
+    <meta name="description" content="WinGo Bot Pro is an advanced live AI prediction and pattern analyzer for WinGo 30s, 1m, 3m, and 5m rounds with smart 3x money management and real-time session stats." />
+    <meta name="keywords" content="WinGo Bot Pro, WinGo AI prediction, WinGo 30s prediction, WinGo 1m prediction, WinGo color prediction, Big Small predictor, WinGo pattern analyzer, live WinGo bot" />
+    <meta name="author" content="WinGo Bot Pro" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#060811" />
+
+    <!-- ─── FAVICON (GOOGLE SEARCH & BROWSER TAB LOGO) ─── -->
+    <link rel="icon" type="image/png" sizes="512x512" href="logo.png" />
+    <link rel="shortcut icon" type="image/png" href="logo.png" />
+    <link rel="apple-touch-icon" href="logo.png" />
+
+    <!-- ─── OPEN GRAPH (WHATSAPP / FACEBOOK / TELEGRAM) ─── -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WinGo Bot Pro" />
+    <meta property="og:title" content="WinGo Bot Pro – Live AI Prediction &amp; Pattern Analyzer" />
+    <meta property="og:description" content="Get real-time AI predictions for WinGo 30s, 1m, 3m, and 5m with 5-layer pattern analysis and smart 3x money management on WinGo Bot Pro." />
+    <meta property="og:image" content="logo.png" />
+
+    <!-- ─── TWITTER / X CARD ─── -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WinGo Bot Pro – Live AI Prediction &amp; Pattern Analyzer" />
+    <meta name="twitter:description" content="Live AI-powered WinGo Big/Small and Color prediction dashboard with smart 3x strategy and session analytics." />
+    <meta name="twitter:image" content="logo.png" />
+
+    <!-- ─── STRUCTURED DATA (GOOGLE RICH RESULTS) ─── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "WinGo Bot Pro",
+      "image": "logo.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "description": "WinGo Bot Pro is a live AI-powered pattern analyzer and prediction dashboard for WinGo 30s, 1m, 3m, and 5m with automated 3x money management."
+    }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #060811;
+            --glass-bg: rgba(255, 255, 255, 0.055);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            --accent-1: #00f5c4;
+            --accent-2: #7c5cff;
+            --accent-3: #ff5ca8;
+            --text-primary: #f5f8ff;
+            --text-secondary: #a8bad6;
+            --wingo-green: #00e676;
+            --wingo-red: #ff3b5c;
+            --wingo-violet: #a855f7;
+            --pending-color: #ffbe0b;
+            --radius: 22px;
+            --radius-sm: 14px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ─── AMBIENT LIQUID GLASS ORBS ─── */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.42;
+            animation: float-orb 16s ease-in-out infinite alternate;
+        }
+        .orb-1 { width: 380px; height: 380px; background: #7c5cff; top: -80px; left: -90px; }
+        .orb-2 { width: 340px; height: 340px; background: #00f5c4; top: 32%; right: -100px; animation-delay: -5s; }
+        .orb-3 { width: 320px; height: 320px; background: #ff3b5c; bottom: -90px; left: 25%; animation-delay: -10s; }
+
+        @keyframes float-orb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -30px) scale(1.12); }
+        }
+
+        /* ─── SPLIT-SCREEN SHELL ─── */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-workspace {
+            flex: 1;
+            min-width: 0;
+            padding-bottom: 92px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .container {
+            max-width: 530px;
+            margin: 0 auto;
+            padding: 14px 16px 20px;
+        }
+
+        /* ─── SIDE-BY-SIDE GLASS CHATBOT ─── */
+        .chat-sidebar {
+            width: 0;
+            opacity: 0;
+            overflow: hidden;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            background: rgba(12, 16, 30, 0.72);
+            backdrop-filter: blur(28px) saturate(170%);
+            -webkit-backdrop-filter: blur(28px) saturate(170%);
+            border-left: 0px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+            flex-shrink: 0;
+            z-index: 50;
+        }
+
+        .app-shell.chat-open .chat-sidebar {
+            width: 400px;
+            opacity: 1;
+            border-left-width: 1px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0 10px;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -0.4px;
+            background: linear-gradient(135deg, #fff, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            filter: drop-shadow(0 4px 16px rgba(0, 245, 196, 0.25));
+            margin: 0;
+        }
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: drop-shadow(0 0 12px rgba(0, 245, 196, 0.45));
+            flex-shrink: 0;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px 14px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border-radius: 60px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-highlight);
+            font-size: 12px;
+            gap: 8px;
+        }
+
+        .status-left { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--text-secondary); }
+        .status-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--wingo-green); box-shadow: 0 0 12px var(--wingo-green);
+            animation: pulse-dot 1.8s infinite;
+        }
+
+        .api-badge {
+            font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+            background: rgba(0, 230, 118, 0.14); border: 1px solid rgba(0, 230, 118, 0.35);
+            color: var(--wingo-green); display: inline-flex; align-items: center; gap: 5px;
+            max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        /* ─── TOP LIVE PREDICTION SOURCE PANEL ─── */
+        .engine-live-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(0, 245, 196, 0.12), rgba(124, 92, 255, 0.14));
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(0, 245, 196, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), var(--glass-highlight);
+            transition: all 0.3s ease;
+        }
+        .engine-live-panel.mode-ai {
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.14), rgba(0, 245, 196, 0.12));
+            border-color: rgba(0, 230, 118, 0.5);
+        }
+        .engine-live-panel.mode-engine {
+            background: linear-gradient(135deg, rgba(255, 190, 11, 0.16), rgba(255, 92, 168, 0.12));
+            border-color: rgba(255, 190, 11, 0.55);
+        }
+        .engine-live-panel.mode-thinking {
+            background: linear-gradient(135deg, rgba(124, 92, 255, 0.2), rgba(0, 245, 196, 0.1));
+            border-color: rgba(124, 92, 255, 0.55);
+        }
+        .elp-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .elp-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-1);
+        }
+        .engine-live-panel.mode-ai .elp-icon { background: rgba(0, 230, 118, 0.22); color: var(--wingo-green); }
+        .engine-live-panel.mode-engine .elp-icon { background: rgba(255, 190, 11, 0.22); color: var(--pending-color); }
+        .elp-title {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .elp-pill {
+            font-size: 9px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(0, 230, 118, 0.22);
+            color: var(--wingo-green);
+        }
+        .engine-live-panel.mode-engine .elp-pill {
+            background: rgba(255, 190, 11, 0.25);
+            color: var(--pending-color);
+        }
+        .elp-sub {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .elp-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .sound-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--accent-1);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: 0.2s ease;
+        }
+        .sound-btn:hover { background: rgba(255, 255, 255, 0.16); }
+        .sound-btn.muted { color: var(--wingo-red); border-color: rgba(255, 59, 92, 0.4); }
+
+        /* TIMEFRAME TABS */
+        .mode-switcher {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 6px;
+            border-radius: 18px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-highlight);
+        }
+
+        .mode-btn {
+            padding: 9px 6px; border-radius: 12px; border: 1px solid transparent;
+            background: transparent; color: var(--text-secondary);
+            font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700;
+            cursor: pointer; transition: 0.22s ease;
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+        }
+        .mode-btn span.sub { font-size: 9px; font-weight: 600; opacity: 0.75; }
+        .mode-btn.active {
+            background: linear-gradient(135deg, rgba(0, 245, 196, 0.22), rgba(124, 92, 255, 0.28));
+            border-color: rgba(0, 245, 196, 0.5); color: #fff;
+            box-shadow: 0 4px 18px rgba(0, 245, 196, 0.2);
+        }
+
+        /* ─── GLASS CARDS ─── */
+        .card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+            backdrop-filter: blur(24px) saturate(165%);
+            -webkit-backdrop-filter: blur(24px) saturate(165%);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 14px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), var(--glass-highlight);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-title {
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 15px; font-weight: 700; margin-bottom: 12px;
+        }
+        .card-title-left { display: flex; align-items: center; gap: 8px; }
+        .card-title i { color: var(--accent-1); }
+
+        /* PERIOD & TIMER */
+        .period-timer-grid {
+            display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 12px;
+        }
+        .period-box, .timer-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            padding: 11px; text-align: center;
+            box-shadow: var(--glass-highlight);
+        }
+        .box-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; color: var(--text-secondary); }
+        .period-number {
+            font-size: 25px; font-weight: 900; letter-spacing: 1.5px; margin-top: 2px;
+            background: linear-gradient(135deg, #fff, var(--accent-1));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .timer-number { font-size: 25px; font-weight: 900; color: var(--accent-3); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+        /* DUAL PREDICTION BOX */
+        .prediction-box {
+            background: linear-gradient(135deg, rgba(124, 92, 255, 0.14), rgba(0, 245, 196, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 16px 14px;
+            text-align: center;
+            box-shadow: var(--glass-highlight);
+        }
+        .prediction-label {
+            font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
+            color: var(--text-secondary); display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .dual-pred-row {
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; margin: 10px 0 12px; flex-wrap: wrap;
+        }
+        .pred-pill {
+            padding: 8px 16px; border-radius: 14px; font-size: 22px; font-weight: 900;
+            letter-spacing: 0.6px; border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        .pred-pill.big { background: rgba(0, 245, 196, 0.18); border-color: rgba(0, 245, 196, 0.5); color: #fff; }
+        .pred-pill.small { background: rgba(124, 92, 255, 0.24); border-color: rgba(124, 92, 255, 0.55); color: #fff; }
+        .pred-pill.green { background: rgba(0, 230, 118, 0.22); border-color: rgba(0, 230, 118, 0.6); color: #69f0ae; }
+        .pred-pill.red { background: rgba(255, 59, 92, 0.22); border-color: rgba(255, 59, 92, 0.6); color: #ff8095; }
+        .pred-num-orb {
+            width: 44px; height: 44px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 20px; font-weight: 900; color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .confidence-track {
+            width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px; overflow: hidden; margin-bottom: 6px;
+        }
+        .confidence-fill {
+            height: 100%; width: 50%; border-radius: 10px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            transition: width 0.5s ease;
+        }
+        .confidence-text { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+
+        .agent-thought {
+            margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.04); padding: 10px 12px;
+            border-radius: var(--radius-sm); border-left: 3px solid var(--accent-1);
+        }
+
+        /* ─── REAL WINGO COLOR BALLS ─── */
+        .recent-strip { display: flex; align-items: center; gap: 7px; margin-top: 8px; overflow-x: auto; padding: 4px 2px; }
+        .ball {
+            min-width: 34px; height: 34px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 900; color: #fff; flex-shrink: 0;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        }
+        .ball.wingo-green { background: linear-gradient(135deg, #00e676, #00a152); box-shadow: 0 0 14px rgba(0, 230, 118, 0.45); }
+        .ball.wingo-red { background: linear-gradient(135deg, #ff3b5c, #c62828); box-shadow: 0 0 14px rgba(255, 59, 92, 0.45); }
+        .ball.wingo-red-violet { background: linear-gradient(135deg, #ff3b5c 50%, #a855f7 50%); box-shadow: 0 0 14px rgba(168, 85, 247, 0.5); }
+        .ball.wingo-green-violet { background: linear-gradient(135deg, #00e676 50%, #a855f7 50%); box-shadow: 0 0 14px rgba(168, 85, 247, 0.5); }
+
+        /* PLAY TYPE SWITCHER */
+        .play-type-switcher {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+            padding: 5px; border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .play-type-btn {
+            padding: 9px 10px; border-radius: 10px; border: 1px solid transparent;
+            background: transparent; color: var(--text-secondary);
+            font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+            cursor: pointer; transition: 0.2s ease;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .play-type-btn.active {
+            background: linear-gradient(135deg, rgba(0, 245, 196, 0.2), rgba(124, 92, 255, 0.25));
+            border-color: rgba(0, 245, 196, 0.5); color: #fff;
+        }
+
+        /* MONEY PANEL */
+        .money-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+        .money-box {
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: var(--radius-sm); padding: 10px 6px; text-align: center;
+        }
+        .money-label { font-size: 10px; color: var(--text-secondary); font-weight: 600; }
+        .money-val { font-size: 15px; font-weight: 800; margin-top: 3px; color: #fff; }
+        .money-val.win { color: var(--wingo-green); }
+        .money-val.loss { color: var(--wingo-red); }
+        .money-val.gold { color: var(--pending-color); }
+
+        .amount-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .amt-chip {
+            flex: 1; min-width: 60px; padding: 7px 6px; border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary); font-family: 'Inter', sans-serif;
+            font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s ease;
+        }
+        .amt-chip.selected, .amt-chip:hover { border-color: var(--accent-1); background: rgba(0, 245, 196, 0.2); color: #fff; }
+
+        .gp-plan-strip { display: flex; gap: 6px; margin: 10px 0 12px; overflow-x: auto; padding-bottom: 2px; }
+        .gp-step {
+            flex: 1; min-width: 56px; padding: 6px 4px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center; font-size: 10px; color: var(--text-secondary); flex-shrink: 0;
+        }
+        .gp-step.current { background: rgba(0, 245, 196, 0.2); border-color: var(--accent-1); color: #fff; font-weight: 800; }
+        .gp-step.lost { background: rgba(255, 59, 92, 0.15); border-color: rgba(255, 59, 92, 0.4); color: var(--wingo-red); text-decoration: line-through; }
+
+        /* BIG START WINNING BUTTON */
+        .start-winning-btn {
+            width: 100%; padding: 15px 18px; border-radius: 15px; border: none;
+            background: linear-gradient(135deg, #00e676, #00f5c4, #7c5cff);
+            color: #061018; font-family: 'Inter', sans-serif;
+            font-size: 16px; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 8px 28px rgba(0, 245, 196, 0.35); transition: all 0.25s ease;
+        }
+        .start-winning-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(0, 245, 196, 0.5); }
+        .start-winning-btn.running { background: linear-gradient(135deg, #ff3b5c, #ff5ca8); color: #fff; box-shadow: 0 8px 28px rgba(255, 59, 92, 0.4); }
+
+        /* BUTTONS & FORMS */
+        .btn {
+            padding: 10px 14px; border-radius: var(--radius-sm);
+            border: 1px solid rgba(0, 245, 196, 0.35);
+            background: linear-gradient(135deg, rgba(0, 245, 196, 0.18), rgba(124, 92, 255, 0.2));
+            color: var(--text-primary); font-family: 'Inter', sans-serif;
+            font-size: 13px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            transition: 0.2s ease;
+        }
+        .btn:hover { border-color: var(--accent-1); transform: translateY(-1px); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); color: var(--text-secondary); }
+        .btn-danger { background: rgba(255, 59, 92, 0.15); border-color: rgba(255, 59, 92, 0.35); color: var(--wingo-red); }
+        .btn-full { width: 100%; }
+
+        .form-group { margin-bottom: 12px; }
+        .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
+        .form-input, .form-select {
+            width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(10, 14, 26, 0.65);
+            color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 13px; outline: none;
+        }
+        .form-input:focus, .form-select:focus { border-color: var(--accent-1); }
+        .input-row { display: flex; gap: 8px; }
+
+        /* STATS GRID */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .stat-item {
+            background: rgba(255, 255, 255, 0.04); border-radius: var(--radius-sm);
+            padding: 12px 6px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .stat-icon { font-size: 15px; margin-bottom: 4px; display: block; }
+        .stat-icon.win { color: var(--wingo-green); }
+        .stat-icon.loss { color: var(--wingo-red); }
+        .stat-icon.acc { color: var(--accent-2); }
+        .stat-icon.streak { color: var(--accent-3); }
+        .stat-number { font-size: 20px; font-weight: 800; }
+        .stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); margin-top: 2px; }
+
+        /* SESSION SUMMARY / END HISTORY PANEL */
+        .session-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .summary-pill-box {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            padding: 10px 8px;
+            text-align: center;
+        }
+        .summary-pill-label { font-size: 10px; color: var(--text-secondary); font-weight: 600; }
+        .summary-pill-val { font-size: 16px; font-weight: 800; margin-top: 3px; color: #fff; }
+        .summary-pill-val.win { color: var(--wingo-green); }
+        .summary-pill-val.loss { color: var(--wingo-red); }
+
+        .session-rounds-list {
+            max-height: 260px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .session-round-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 4px solid var(--pending-color);
+            font-size: 12px;
+        }
+        .session-round-row.win { border-left-color: var(--wingo-green); }
+        .session-round-row.loss { border-left-color: var(--wingo-red); }
+        .sr-right {
+            text-align: right;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+        .sr-right.win { color: var(--wingo-green); }
+        .sr-right.loss { color: var(--wingo-red); }
+
+        /* HISTORY */
+        .history-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+        .history-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 14px; background: rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-sm); border-left: 4px solid var(--pending-color);
+        }
+        .history-item.win { border-left-color: var(--wingo-green); }
+        .history-item.loss { border-left-color: var(--wingo-red); }
+        .history-period { font-weight: 700; font-size: 13px; }
+        .history-detail { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+        .history-badge {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+        }
+        .history-badge.win { background: rgba(0, 230, 118, 0.16); color: var(--wingo-green); }
+        .history-badge.loss { background: rgba(255, 59, 92, 0.16); color: var(--wingo-red); }
+        .history-badge.pending { background: rgba(255, 190, 11, 0.16); color: var(--pending-color); animation: spin 1.6s infinite linear; }
+
+        /* CHATBOT PANEL */
+        .chat-header {
+            padding: 14px 16px; background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .chat-title-wrap { display: flex; align-items: center; gap: 10px; }
+        .chat-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            overflow: hidden;
+            border: 1.5px solid rgba(0, 245, 196, 0.5);
+            background: #0b1022;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .chat-header-title { font-size: 14px; font-weight: 800; }
+        .chat-header-sub { font-size: 11px; color: var(--accent-1); }
+
+        .chat-lang-bar {
+            padding: 9px 14px; background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .chat-messages {
+            flex: 1; overflow-y: auto; padding: 14px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .msg {
+            max-width: 90%; padding: 10px 13px; border-radius: 15px;
+            font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word;
+        }
+        .msg.bot { align-self: flex-start; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); border-bottom-left-radius: 4px; }
+        .msg.bot.alert-win { background: rgba(0, 230, 118, 0.14); border-color: rgba(0, 230, 118, 0.4); }
+        .msg.bot.alert-loss { background: rgba(255, 59, 92, 0.14); border-color: rgba(255, 59, 92, 0.4); }
+        .msg.user { align-self: flex-end; background: linear-gradient(135deg, rgba(0, 245, 196, 0.22), rgba(124, 92, 255, 0.3)); border: 1px solid rgba(0, 245, 196, 0.35); border-bottom-right-radius: 4px; }
+        .msg-time { display: block; font-size: 10px; opacity: 0.55; margin-top: 4px; text-align: right; }
+
+        .chat-input-area {
+            padding: 10px 12px 12px; background: rgba(255, 255, 255, 0.04);
+            border-top: 1px solid var(--glass-border); display: flex; gap: 8px;
+        }
+
+        /* ─── SECRET CTRL+O UNIVERSAL API MODAL ─── */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(4, 6, 14, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; animation: fade-up 0.2s ease; }
+        .modal-card {
+            width: 100%;
+            max-width: 450px;
+            background: linear-gradient(145deg, rgba(22, 28, 52, 0.96), rgba(12, 16, 32, 0.96));
+            border: 1px solid rgba(0, 245, 196, 0.38);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), var(--glass-highlight);
+        }
+
+        /* FLOATING BUTTON */
+        .chat-fab {
+            position: fixed; right: 18px; bottom: 80px; z-index: 150;
+            padding: 12px 16px; border-radius: 999px;
+            border: 1px solid rgba(0, 245, 196, 0.5);
+            background: linear-gradient(135deg, #00c896, #7c5cff);
+            color: #fff; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 800;
+            cursor: pointer; display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 8px 28px rgba(0, 245, 196, 0.35);
+        }
+        .app-shell.chat-open .chat-fab { display: none; }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: rgba(10, 14, 26, 0.78);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid var(--glass-border);
+            display: flex; justify-content: space-around; padding: 8px 0; z-index: 40;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .app-shell.chat-open .bottom-nav { width: calc(100% - 400px); }
+
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            font-size: 10px; font-weight: 600; color: var(--text-secondary);
+            cursor: pointer; padding: 6px 14px; background: transparent; border: none;
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-item i { font-size: 18px; }
+        .nav-item.active { color: var(--accent-1); }
+
+        /* NOTIFICATION */
+        .notif {
+            position: fixed; top: 16px; left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            z-index: 600; padding: 11px 18px; border-radius: 60px;
+            background: rgba(16, 20, 38, 0.94); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 600; font-size: 12px; opacity: 0;
+            transition: 0.3s ease; pointer-events: none; max-width: 92%;
+        }
+        .notif.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .notif.win { border-left: 4px solid var(--wingo-green); }
+        .notif.loss { border-left: 4px solid var(--wingo-red); }
+        .notif.warning { border-left: 4px solid var(--pending-color); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fade-up 0.3s ease; }
+
+        @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 860px) {
+            .app-shell.chat-open { flex-direction: column; }
+            .app-shell.chat-open .main-workspace { height: 48vh; overflow-y: auto; padding-bottom: 16px; }
+            .app-shell.chat-open .chat-sidebar {
+                width: 100%; height: 52vh; position: fixed; bottom: 0; top: auto;
+                border-left: none; border-top: 1px solid var(--glass-border);
+            }
+            .app-shell.chat-open .bottom-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LIQUID GLASS ORBS -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="notif" id="notif">
+        <i class="fas fa-info-circle"></i>
+        <span id="notifMsg">Ready</span>
+    </div>
+
+    <!-- ─── SECRET CTRL+O UNIVERSAL API PANEL ─── -->
+    <div class="modal-backdrop" id="secretApiModal">
+        <div class="modal-card">
+            <div class="card-title" style="margin-bottom:10px;">
+                <div class="card-title-left">
+                    <i class="fas fa-key"></i>
+                    <span>Universal AI API Panel (Ctrl + O)</span>
+                </div>
+                <button class="btn btn-secondary" id="closeApiModalBtn" type="button" style="padding:5px 9px;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;line-height:1.45;">
+                किसी भी AI प्रोवाइडर (Groq, OpenAI, OpenRouter, DeepSeek, Gemini) की API Key, Endpoint URL और Model Name यहाँ सेट करें।
+            </p>
+            <div class="form-group">
+                <label class="form-label">API Key (Authorization: Bearer)</label>
+                <div class="input-row">
+                    <input type="password" class="form-input" id="secretApiKeyInput" placeholder="gsk_... / sk-... / AIza..." />
+                    <button class="btn btn-secondary" id="toggleSecretKeyBtn" type="button" title="Show/Hide">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">API Endpoint URL</label>
+                <input type="text" class="form-input" id="secretApiUrlInput" placeholder="https://api.groq.com/openai/v1/chat/completions" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Model Name</label>
+                <input type="text" class="form-input" id="secretModelInput" placeholder="llama-3.3-70b-versatile" />
+            </div>
+            <div class="input-row" style="margin-top:14px;">
+                <button class="btn btn-full" id="saveSecretApiBtn" type="button">
+                    <i class="fas fa-check"></i> Save & Activate AI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-shell chat-open" id="appShell">
+
+        <!-- ─── LEFT: LIVE WORKSPACE ─── -->
+        <main class="main-workspace">
+            <div class="container">
+
+                <header class="header">
+                    <h1 class="brand">
+                        <img src="logo.png" alt="WinGo Bot Pro Logo" class="brand-logo" />
+                        <span>WinGo Bot Pro</span>
+                    </h1>
+                    <div class="status-row">
+                        <div class="status-left">
+                            <span class="status-dot"></span>
+                            <span id="liveStatusText">Live Sync</span>
+                        </div>
+                        <span class="api-badge" id="apiBadge">
+                            <i class="fas fa-bolt"></i> llama-3.3-70b-versatile
+                        </span>
+                        <span id="currentTime" style="font-weight:700;">--:--</span>
+                    </div>
+                </header>
+
+                <!-- ─── TOP LIVE PANEL: PREDICTION SOURCE ─── -->
+                <div class="engine-live-panel mode-thinking" id="engineLivePanel">
+                    <div class="elp-left">
+                        <div class="elp-icon" id="elpIcon"><i class="fas fa-brain"></i></div>
+                        <div style="min-width:0;">
+                            <div class="elp-title">
+                                <span id="elpTitleText">Quant AI Engine Connecting...</span>
+                                <span class="elp-pill" id="elpBadge">QUANT AI</span>
+                            </div>
+                            <div class="elp-sub" id="elpSubText">5-लेयर पैटर्न और 2nd-Order Markov एनालिसिस तैयार हो रहा है...</div>
+                        </div>
+                    </div>
+                    <div class="elp-actions">
+                        <button class="sound-btn" id="retryAiBtn" type="button" title="Retry AI Now">
+                            <i class="fas fa-rotate"></i>
+                        </button>
+                        <button class="sound-btn" id="soundToggleBtn" type="button" title="Profit/Loss Sound On/Off">
+                            <i class="fas fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 TIMEFRAMES -->
+                <div class="mode-switcher">
+                    <button class="mode-btn active" data-mode="30S"><span>30 Sec</span><span class="sub">FAST</span></button>
+                    <button class="mode-btn" data-mode="1M"><span>1 Min</span><span class="sub">CLASSIC</span></button>
+                    <button class="mode-btn" data-mode="3M"><span>3 Min</span><span class="sub">MID</span></button>
+                    <button class="mode-btn" data-mode="5M"><span>5 Min</span><span class="sub">LONG</span></button>
+                </div>
+
+                <!-- HOME TAB -->
+                <div id="homeTab" class="tab-content active">
+
+                    <!-- DUAL PREDICTION CARD -->
+                    <div class="card">
+                        <div class="card-title">
+                            <div class="card-title-left">
+                                <i class="fas fa-microchip"></i>
+                                <span id="activeModeTitle">WinGo 30 Seconds · Quant AI</span>
+                            </div>
+                            <span id="sourceTag" style="font-size:10px;color:var(--accent-1);font-weight:800;">LIVE</span>
+                        </div>
+
+                        <div class="period-timer-grid">
+                            <div class="period-box">
+                                <div class="box-label">Next Period</div>
+                                <div class="period-number" id="periodDisplay">-----</div>
+                            </div>
+                            <div class="timer-box">
+                                <div class="box-label">Time Left</div>
+                                <div class="timer-number" id="countdownDisplay">00:00</div>
+                            </div>
+                        </div>
+
+                        <div class="prediction-box">
+                            <div class="prediction-label">
+                                <i class="fas fa-brain"></i>
+                                <span>BIG/SMALL + COLOR PREDICTION</span>
+                            </div>
+                            <div class="dual-pred-row" id="dualPredDisplay">
+                                <span class="pred-pill">ANALYZING...</span>
+                            </div>
+                            <div class="confidence-track">
+                                <div class="confidence-fill" id="confidenceFill" style="width:50%;"></div>
+                            </div>
+                            <div class="confidence-text" id="confidenceValue">Confidence: --%</div>
+                        </div>
+
+                        <div class="agent-thought" id="aiReasonText">
+                            5-लेयर Quant Ensemble (N-Gram, 2nd-Order Markov, Z-Score, Regime और Meta-Learner) का विश्लेषण चल रहा है...
+                        </div>
+
+                        <div style="margin-top:12px;">
+                            <div style="font-size:11px;font-weight:700;color:var(--text-secondary);">
+                                पिछले लाइव नंबर (असली Wingo कलर में):
+                            </div>
+                            <div class="recent-strip" id="recentBallsStrip"></div>
+                        </div>
+                    </div>
+
+                    <!-- SMART MONEY PANEL (EXACT USER STRATEGY + AUTO-REBUILD UNTIL < ₹1) -->
+                    <div class="card">
+                        <div class="card-title">
+                            <div class="card-title-left">
+                                <i class="fas fa-wallet"></i>
+                                <span>Smart Money Panel</span>
+                            </div>
+                            <span id="sessionBadge" style="font-size:11px;color:var(--pending-color);font-weight:700;">SELECT MONEY</span>
+                        </div>
+
+                        <!-- PLAY MODE: BIG/SMALL vs COLOR -->
+                        <div class="play-type-switcher">
+                            <button class="play-type-btn active" data-playtype="SIZE">
+                                <i class="fas fa-up-down"></i> BIG / SMALL
+                            </button>
+                            <button class="play-type-btn" data-playtype="COLOR">
+                                <i class="fas fa-palette"></i> COLOR (RED / GREEN)
+                            </button>
+                        </div>
+
+                        <!-- 4-BOX LIVE MONEY METRICS -->
+                        <div class="money-grid">
+                            <div class="money-box">
+                                <div class="money-label">Total Money</div>
+                                <div class="money-val" id="panelTotalMoney">--</div>
+                            </div>
+                            <div class="money-box">
+                                <div class="money-label">Next Bet</div>
+                                <div class="money-val gold" id="panelNextBet">--</div>
+                            </div>
+                            <div class="money-box">
+                                <div class="money-label">Profit / Loss</div>
+                                <div class="money-val" id="panelProfitLoss">₹0</div>
+                            </div>
+                            <div class="money-box">
+                                <div class="money-label">3x Level</div>
+                                <div class="money-val" id="panelLevel">- / -</div>
+                            </div>
+                        </div>
+
+                        <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;font-weight:600;">
+                            अमाउंट चुनें (&lt;₹800: ₹1 बेस | ₹800–₹7999: ₹10 बेस | ₹8000+: ₹100 बेस):
+                        </div>
+                        <div class="amount-chips">
+                            <button class="amt-chip" data-amt="100">₹100</button>
+                            <button class="amt-chip" data-amt="500">₹500</button>
+                            <button class="amt-chip" data-amt="1000">₹1000</button>
+                            <button class="amt-chip" data-amt="3000">₹3000</button>
+                            <button class="amt-chip" data-amt="5000">₹5000</button>
+                            <button class="amt-chip" data-amt="10000">₹10000</button>
+                        </div>
+
+                        <div class="input-row" style="margin-bottom:8px;">
+                            <input type="number" class="form-input" id="customMoneyInput" placeholder="कस्टम अमाउंट डालें (जैसे: 300, 800, 10000)..." min="10" />
+                            <button class="btn btn-secondary" id="applyCustomMoneyBtn" type="button" style="white-space:nowrap;">
+                                सेट करें
+                            </button>
+                        </div>
+
+                        <div class="gp-plan-strip" id="gpPlanStrip">
+                            <div class="gp-step">अमाउंट चुनें<br>3x लेवल ऑटो बनेंगे</div>
+                        </div>
+
+                        <button class="start-winning-btn" id="startWinningBtn" type="button">
+                            <i class="fas fa-rocket"></i>
+                            <span>START WINNING</span>
+                        </button>
+                    </div>
+
+                    <!-- LIVE SESSION STATS (HIDDEN UNTIL START WINNING IS CLICKED) -->
+                    <div class="card" id="liveStatsCard" style="display:none; animation: fade-up 0.3s ease;">
+                        <div class="card-title">
+                            <div class="card-title-left">
+                                <i class="fas fa-chart-simple"></i>
+                                <span id="dashboardModeLabel">30S Live Session Stats (BIG/SMALL)</span>
+                            </div>
+                            <span id="liveStatsBadge" style="font-size:10px;color:var(--wingo-green);font-weight:800;">SESSION LIVE</span>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-icon win"><i class="fas fa-trophy"></i></span>
+                                <div class="stat-number" id="wins">0</div>
+                                <div class="stat-label">Wins</div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon loss"><i class="fas fa-skull"></i></span>
+                                <div class="stat-number" id="losses">0</div>
+                                <div class="stat-label">Losses</div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon acc"><i class="fas fa-bullseye"></i></span>
+                                <div class="stat-number" id="accuracy">0%</div>
+                                <div class="stat-label">Accuracy</div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon streak"><i class="fas fa-fire"></i></span>
+                                <div class="stat-number" id="streak">0</div>
+                                <div class="stat-label">Streak</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SESSION END HISTORY / REPORT CARD (OPENS AUTOMATICALLY ON STOP/END) -->
+                    <div class="card" id="sessionSummaryCard" style="display:none; animation: fade-up 0.3s ease; border-color: rgba(0, 245, 196, 0.38);">
+                        <div class="card-title">
+                            <div class="card-title-left">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <span id="sessionSummaryTitle">Session Report &amp; Bet History</span>
+                            </div>
+                            <span id="sessionSummaryBadge" style="font-size:10px;color:var(--pending-color);font-weight:800;">ENDED</span>
+                        </div>
+
+                        <div class="session-summary-grid">
+                            <div class="summary-pill-box">
+                                <div class="summary-pill-label">शुरू का बैलेंस</div>
+                                <div class="summary-pill-val" id="sumStartMoney">₹0</div>
+                            </div>
+                            <div class="summary-pill-box">
+                                <div class="summary-pill-label">फाइनल बैलेंस</div>
+                                <div class="summary-pill-val" id="sumEndMoney">₹0</div>
+                            </div>
+                            <div class="summary-pill-box">
+                                <div class="summary-pill-label">कुल प्रॉफिट / लॉस</div>
+                                <div class="summary-pill-val" id="sumTotalPL">₹0</div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-secondary); margin-bottom:10px; padding:0 4px;">
+                            <span id="sumWinLossMeta">Wins: 0 | Losses: 0 | Accuracy: 0%</span>
+                            <span id="sumTotalBets">कुल चालें: 0</span>
+                        </div>
+
+                        <div class="session-rounds-list" id="sessionRoundsContainer"></div>
+                    </div>
+
+                </div>
+
+                <!-- HISTORY TAB -->
+                <div id="historyTab" class="tab-content">
+                    <div class="card">
+                        <div class="card-title">
+                            <div class="card-title-left">
+                                <i class="fas fa-clock-rotate-left"></i>
+                                <span id="historyModeLabel">30S Prediction History</span>
+                            </div>
+                            <button class="btn btn-danger" id="clearHistoryBtn" type="button" style="padding:6px 10px;font-size:11px;">
+                                <i class="fas fa-trash"></i> Reset
+                            </button>
+                        </div>
+                        <div class="history-list" id="historyContainer"></div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS TAB (UNIVERSAL AI SETUP) -->
+                <div id="settingsTab" class="tab-content">
+                    <div class="card">
+                        <div class="card-title">
+                            <div class="card-title-left"><i class="fas fa-sliders"></i><span>Universal AI Setup</span></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quick Provider Preset</label>
+                            <select class="form-select" id="providerPresetSelect">
+                                <option value="groq-70b">Groq · llama-3.3-70b-versatile (Recommended)</option>
+                                <option value="groq-8b">Groq · llama-3.1-8b-instant (Ultra Fast)</option>
+                                <option value="openai">OpenAI · gpt-4o-mini</option>
+                                <option value="openrouter">OpenRouter · meta-llama/llama-3.3-70b-instruct</option>
+                                <option value="gemini">Google Gemini · gemini-2.5-flash (OpenAI Compat)</option>
+                                <option value="custom">Custom Provider (Apna URL & Model dalein)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">API Endpoint URL</label>
+                            <input type="text" class="form-input" id="settingsApiUrlInput" placeholder="https://api.groq.com/openai/v1/chat/completions" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Model Name</label>
+                            <input type="text" class="form-input" id="settingsModelInput" placeholder="llama-3.3-70b-versatile" />
+                        </div>
+                        <button class="btn btn-full" id="saveSettingsBtn" type="button">
+                            <i class="fas fa-check"></i> Save AI Config
+                        </button>
+                        <div style="display:flex; gap:8px; margin-top:12px;">
+                            <button class="btn btn-secondary btn-full" id="testWinSoundBtn" type="button">
+                                <i class="fas fa-volume-high" style="color:var(--wingo-green);"></i> Test Profit Sound
+                            </button>
+                            <button class="btn btn-secondary btn-full" id="testLossSoundBtn" type="button">
+                                <i class="fas fa-volume-high" style="color:var(--wingo-red);"></i> Test Loss Sound
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- ─── RIGHT: FRIENDLY ALL-ROUNDER AI CHATBOT ─── -->
+        <aside class="chat-sidebar" id="chatSidebar">
+            <div class="chat-header">
+                <div class="chat-title-wrap">
+                    <div class="chat-avatar">
+                        <img src="logo.png" alt="WinGo Bot Pro" />
+                    </div>
+                    <div>
+                        <div class="chat-header-title">WinGo Bot Pro · AI दोस्त</div>
+                        <div class="chat-header-sub">कुछ भी बात करें · Live Bet Reporter</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button class="btn btn-secondary" id="clearChatBtn" type="button" title="New Chat" style="padding:6px 10px;">
+                        <i class="fas fa-broom"></i>
+                    </button>
+                    <button class="btn btn-secondary" id="closeChatBtn" type="button" title="Close Panel" style="padding:6px 10px;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-lang-bar">
+                <i class="fas fa-language" style="color:var(--accent-1);"></i>
+                <select class="form-select" id="chatLangSelect" style="padding:7px 10px; font-size:12px;">
+                    <option value="Auto (Hinglish -> Hindi)">Auto (Hinglish → हिंदी)</option>
+                    <option value="Hindi">हिंदी (Hindi)</option>
+                    <option value="English">English</option>
+                    <option value="Marathi">मराठी (Marathi)</option>
+                    <option value="Gujarati">ગુજરાતી (Gujarati)</option>
+                    <option value="Bengali">বাংলা (Bengali)</option>
+                    <option value="Tamil">தமிழ் (Tamil)</option>
+                    <option value="Telugu">తెలుగు (Telugu)</option>
+                    <option value="Punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+                    <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                    <option value="Malayalam">മലയാളം (Malayalam)</option>
+                    <option value="Urdu">اردو (Urdu)</option>
+                </select>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div class="chat-input-area">
+                <input type="text" class="form-input" id="chatUserInput" placeholder="कुछ भी लिखें... (अमाउंट बताएं या कोई भी बात करें)" />
+                <button class="btn" id="chatSendBtn" type="button" style="padding:10px 14px;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- FLOATING BUTTON WHEN CLOSED -->
+        <button class="chat-fab" id="chatFab" type="button">
+            <i class="fas fa-robot"></i>
+            <span>AI दोस्त खोलें</span>
+        </button>
+
+        <!-- BOTTOM NAV -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-tab="homeTab"><i class="fas fa-house"></i><span>Predict</span></button>
+            <button class="nav-item" data-tab="historyTab"><i class="fas fa-clock-rotate-left"></i><span>History</span></button>
+            <button class="nav-item" data-tab="settingsTab"><i class="fas fa-sliders"></i><span>AI Setup</span></button>
+        </nav>
+
+    </div>
+
+    <script>
+        // ─── UNIVERSAL AI CONFIG (GROQ · WINGO BOT PRO V19) ───
+        const DEFAULT_AI_CONFIG = {
+            apiUrl: "https://api.groq.com/openai/v1/chat/completions",
+            model: "llama-3.3-70b-versatile",
+            apiKey: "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"
+        };
+        const CONFIG_STORAGE = "wingo_bot_pro_v19_cfg";
+        const HISTORY_STORAGE = "wingo_bot_pro_v19_hist";
+
+        const PROVIDER_PRESETS = {
+            'groq-70b':   { apiUrl: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile' },
+            'groq-8b':    { apiUrl: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.1-8b-instant' },
+            'openai':     { apiUrl: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
+            'openrouter': { apiUrl: 'https://openrouter.ai/api/v1/chat/completions', model: 'meta-llama/llama-3.3-70b-instruct' },
+            'gemini':     { apiUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', model: 'gemini-2.5-flash' }
+        };
+
+        const MODES = {
+            '30S': { label: '30 Seconds', short: '30S', seconds: 30, url: 'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json' },
+            '1M':  { label: '1 Minute',   short: '1M',  seconds: 60, url: 'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json' },
+            '3M':  { label: '3 Minutes',  short: '3M',  seconds: 180, url: 'https://draw.ar-lottery01.com/WinGo/WinGo_3M/GetHistoryIssuePage.json' },
+            '5M':  { label: '5 Minutes',  short: '5M',  seconds: 300, url: 'https://draw.ar-lottery01.com/WinGo/WinGo_5M/GetHistoryIssuePage.json' }
+        };
+
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                return await fetch(url, { ...options, signal: controller.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function getProviderLabel(apiUrl) {
+            const u = (apiUrl || '').toLowerCase();
+            if (u.includes('groq.com')) return 'GROQ AI';
+            if (u.includes('openai.com')) return 'OPENAI';
+            if (u.includes('openrouter.ai')) return 'OPENROUTER';
+            if (u.includes('generativelanguage.googleapis.com')) return 'GEMINI AI';
+            if (u.includes('deepseek.com')) return 'DEEPSEEK AI';
+            return 'UNIVERSAL AI';
+        }
+
+        async function discoverWorkingModel(apiUrl, apiKey) {
+            try {
+                const modelsUrl = apiUrl.replace(/\/chat\/completions.*$/i, '/models');
+                const res = await fetchWithTimeout(modelsUrl, {
+                    method: 'GET',
+                    headers: { 'Authorization': `Bearer ${apiKey}` }
+                }, 6000);
+                if (!res.ok) return null;
+                const data = await res.json();
+                const list = Array.isArray(data?.data) ? data.data : [];
+                const chatModel = list.find(m => {
+                    const id = String(m.id || '').toLowerCase();
+                    return id && !id.includes('whisper') && !id.includes('tts') && !id.includes('guard') && !id.includes('embed');
+                });
+                return chatModel ? chatModel.id : null;
+            } catch {
+                return null;
+            }
+        }
+
+        async function callUniversalAI(messages, { temperature = 0.05 } = {}) {
+            const key = (aiConfig.apiKey || '').trim();
+            const url = (aiConfig.apiUrl || '').trim();
+            const model = (aiConfig.model || '').trim();
+
+            if (!key) throw new Error('API Key missing');
+            if (!url) throw new Error('API URL missing');
+            if (!model) throw new Error('Model Name missing');
+
+            const isGroq = url.toLowerCase().includes('groq.com');
+            const modelsToTry = isGroq
+                ? [...new Set([model, 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'])]
+                : [model];
+
+            let lastErr = 'Request failed';
+            let got404 = false;
+
+            const trySingleModel = async (tryModel) => {
+                const res = await fetchWithTimeout(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${key}`
+                    },
+                    body: JSON.stringify({
+                        model: tryModel,
+                        messages,
+                        temperature
+                    })
+                }, 10000);
+
+                if (res.ok) {
+                    const data = await res.json();
+                    const text = data?.choices?.[0]?.message?.content || '';
+                    if (text.trim()) {
+                        if (aiConfig.model !== tryModel) {
+                            aiConfig.model = tryModel;
+                            localStorage.setItem(CONFIG_STORAGE, JSON.stringify(aiConfig));
+                            syncConfigInputs();
+                        }
+                        return text.trim();
+                    }
+                    throw new Error('Empty AI response');
+                } else {
+                    const errBody = await res.text();
+                    let shortMsg = `HTTP ${res.status}`;
+                    try {
+                        const parsedErr = JSON.parse(errBody);
+                        if (parsedErr?.error?.code) shortMsg = `HTTP ${res.status} (${parsedErr.error.code})`;
+                    } catch {}
+                    console.warn('AI Endpoint Failed:', shortMsg, tryModel, errBody);
+                    if (res.status === 404) got404 = true;
+                    const err = new Error(shortMsg);
+                    err.status = res.status;
+                    throw err;
+                }
+            };
+
+            for (const tryModel of modelsToTry) {
+                try {
+                    return await trySingleModel(tryModel);
+                } catch (e) {
+                    lastErr = e.name === 'AbortError' ? 'Timeout (10s)' : (e.message || 'Network Error');
+                    if (e.status === 401) break;
+                }
+            }
+
+            if (got404) {
+                const liveModel = await discoverWorkingModel(url, key);
+                if (liveModel && !modelsToTry.includes(liveModel)) {
+                    try {
+                        return await trySingleModel(liveModel);
+                    } catch (e) {
+                        lastErr = e.message || lastErr;
+                    }
+                }
+            }
+
+            throw new Error(lastErr);
+        }
+
+        // ─── WEB AUDIO SOUND ENGINE (STRICTLY ONLY ON REAL PROFIT OR LOSS) ───
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function ensureAudioCtx() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        window.addEventListener('pointerdown', ensureAudioCtx, { once: true });
+        window.addEventListener('keydown', ensureAudioCtx, { once: true });
+
+        function playWinSound() {
+            if (!soundEnabled) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                gain.gain.setValueAtTime(0.001, now + i * 0.09);
+                gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.09 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.28);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + i * 0.09);
+                osc.stop(now + i * 0.09 + 0.3);
+            });
+        }
+
+        function playLossSound() {
+            if (!soundEnabled) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const notes = [330, 240];
+            notes.forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, now + i * 0.16);
+                osc.frequency.exponentialRampToValueAtTime(freq * 0.78, now + i * 0.16 + 0.16);
+                gain.gain.setValueAtTime(0.001, now + i * 0.16);
+                gain.gain.exponentialRampToValueAtTime(0.13, now + i * 0.16 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.2);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + i * 0.16);
+                osc.stop(now + i * 0.16 + 0.22);
+            });
+        }
+
+        function updateTopEnginePanel(mode, title, badge, subText) {
+            const panel = document.getElementById('engineLivePanel');
+            const iconEl = document.getElementById('elpIcon');
+            panel.className = `engine-live-panel mode-${mode}`;
+            document.getElementById('elpTitleText').textContent = title;
+            document.getElementById('elpBadge').textContent = badge;
+            document.getElementById('elpSubText').textContent = subText;
+
+            if (mode === 'ai') iconEl.innerHTML = '<i class="fas fa-robot"></i>';
+            else if (mode === 'engine') iconEl.innerHTML = '<i class="fas fa-gears"></i>';
+            else iconEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        }
+
+        function getWingoColor(num) {
+            const n = Number(num);
+            if (n === 0) return { main: 'RED', hasViolet: true, css: 'wingo-red-violet', label: 'RED+VIOLET' };
+            if (n === 5) return { main: 'GREEN', hasViolet: true, css: 'wingo-green-violet', label: 'GREEN+VIOLET' };
+            if ([1, 3, 7, 9].includes(n)) return { main: 'GREEN', hasViolet: false, css: 'wingo-green', label: 'GREEN' };
+            return { main: 'RED', hasViolet: false, css: 'wingo-red', label: 'RED' };
+        }
+
+        function snapToValidWingoBet(rawAmount, maxAllowed = Infinity) {
+            let amt = Math.min(rawAmount, maxAllowed);
+            if (amt < 1) return 0;
+            if (amt <= 9) return Math.floor(amt);
+            if (amt < 100) {
+                const snapped = Math.round(amt / 10) * 10;
+                if (snapped <= maxAllowed && snapped >= 10) return snapped;
+                return Math.max(10, Math.floor(Math.min(amt, maxAllowed) / 10) * 10);
+            }
+            if (amt < 1000) {
+                const snapped = Math.round(amt / 100) * 100;
+                if (snapped <= maxAllowed && snapped >= 100) return snapped;
+                return Math.max(100, Math.floor(Math.min(amt, maxAllowed) / 100) * 100);
+            }
+            const capped = Math.min(amt, 10000);
+            const snapped = Math.round(capped / 1000) * 1000;
+            if (snapped <= maxAllowed && snapped >= 1000) return snapped;
+            return Math.max(1000, Math.floor(Math.min(capped, maxAllowed) / 1000) * 1000);
+        }
+
+        // ─── EXACT USER 3X STRATEGY BUILDER (UNTOUCHED) ───
+        function buildDynamicLevels(totalAmount) {
+            const clean = Math.floor(totalAmount);
+            if (clean < 1) return [];
+
+            let baseBet = 1;
+            if (clean >= 80000) baseBet = 1000;
+            else if (clean >= 8000) baseBet = 100;
+            else if (clean >= 800) baseBet = 10;
+            else baseBet = 1;
+
+            const levels = [];
+            let cumulative = 0;
+            let rawBet = baseBet;
+
+            for (let i = 0; i < 8; i++) {
+                const remaining = clean - cumulative;
+                const validBet = snapToValidWingoBet(rawBet, remaining);
+                if (validBet < 1 || cumulative + validBet > clean) break;
+                if (levels.length > 0 && validBet <= levels[levels.length - 1]) break;
+                levels.push(validBet);
+                cumulative += validBet;
+                rawBet = validBet * 3;
+            }
+
+            if (levels.length === 0) levels.push(Math.max(1, snapToValidWingoBet(clean, clean)));
+            return levels;
+        }
+
+        let activeMode = '30S';
+        let aiConfig = { ...DEFAULT_AI_CONFIG };
+
+        let session = {
+            active: false,
+            waitingForNextPeriod: false,
+            armPeriod: null,
+            playType: 'SIZE',
+            initialMoney: null,
+            currentMoney: null,
+            levels: [],
+            maxLevels: 0,
+            currentLevel: 1,
+            profitLoss: 0,
+            wins: 0,
+            losses: 0,
+            streak: 0,
+            rounds: []
+        };
+
+        let lastCompletedSession = null;
+
+        let historyByMode = { '30S': [], '1M': [], '3M': [], '5M': [] };
+        let lastResolvedByMode = { '30S': null, '1M': null, '3M': null, '5M': null };
+        let currentPredByMode = { '30S': null, '1M': null, '3M': null, '5M': null };
+        let recentLiveByMode = { '30S': [], '1M': [], '3M': [], '5M': [] };
+        let chatConversation = [];
+        let isAnalyzing = false;
+        let pendingForceResync = false;
+        let notifTimeout = null;
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function showNotification(msg, type = 'win') {
+            const el = document.getElementById('notif');
+            const icon = el.querySelector('i');
+            document.getElementById('notifMsg').textContent = msg;
+            el.className = 'notif ' + type;
+            icon.className = type === 'win' ? 'fas fa-trophy' : type === 'loss' ? 'fas fa-skull' : 'fas fa-info-circle';
+            setTimeout(() => el.classList.add('show'), 10);
+            clearTimeout(notifTimeout);
+            notifTimeout = setTimeout(() => el.classList.remove('show'), 3200);
+        }
+
+        function appendChatMessage(role, text, extraClass = '') {
+            const box = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `msg ${role} ${extraClass}`.trim();
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            div.innerHTML = `${escapeHtml(text)}<span class="msg-time">${time}</span>`;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function getValidBetForLevel(level) {
+            if (!session.levels || session.levels.length === 0) return 0;
+            const idx = Math.max(0, Math.min(level - 1, session.levels.length - 1));
+            return session.levels[idx];
+        }
+
+        function getNextBetAmount(level = session.currentLevel) {
+            if (!session.currentMoney || session.currentMoney < 1) return 0;
+            const planned = getValidBetForLevel(level);
+            return snapToValidWingoBet(planned, Math.floor(session.currentMoney));
+        }
+
+        function configureMoneyPanel(amount, fromChat = false) {
+            const cleanAmt = Math.floor(Number(amount));
+            if (!Number.isFinite(cleanAmt) || cleanAmt < 10) {
+                showNotification('कृपया कम से कम ₹10 चुनें।', 'warning');
+                return false;
+            }
+            const dynamicLevels = buildDynamicLevels(cleanAmt);
+            session.initialMoney = cleanAmt;
+            session.currentMoney = cleanAmt;
+            session.levels = dynamicLevels;
+            session.maxLevels = dynamicLevels.length;
+            session.currentLevel = 1;
+            session.profitLoss = 0;
+
+            document.getElementById('customMoneyInput').value = cleanAmt;
+            document.querySelectorAll('.amt-chip').forEach(c => {
+                c.classList.toggle('selected', Number(c.dataset.amt) === cleanAmt);
+            });
+
+            renderMoneyPanel();
+            if (!fromChat) showNotification(`₹${cleanAmt} सेट हो गया (बेस ₹${dynamicLevels[0]} · ${session.maxLevels} लेवल)!`, 'win');
+            return true;
+        }
+
+        function renderLiveSessionStats() {
+            const liveCard = document.getElementById('liveStatsCard');
+            const summaryCard = document.getElementById('sessionSummaryCard');
+
+            if (session.active) {
+                liveCard.style.display = 'block';
+                summaryCard.style.display = 'none';
+
+                const total = session.wins + session.losses;
+                const acc = total > 0 ? Math.round((session.wins / total) * 100) : 0;
+
+                document.getElementById('dashboardModeLabel').textContent =
+                    `${activeMode} Live Session Stats (${session.playType === 'SIZE' ? 'BIG/SMALL' : 'COLOR'})`;
+
+                const badge = document.getElementById('liveStatsBadge');
+                if (session.waitingForNextPeriod) {
+                    badge.textContent = 'WAITING NEXT ROUND';
+                    badge.style.color = 'var(--pending-color)';
+                } else {
+                    badge.textContent = 'SESSION LIVE';
+                    badge.style.color = 'var(--wingo-green)';
+                }
+
+                document.getElementById('wins').textContent = session.wins;
+                document.getElementById('losses').textContent = session.losses;
+                document.getElementById('accuracy').textContent = `${acc}%`;
+                document.getElementById('streak').textContent = session.streak;
+            } else {
+                liveCard.style.display = 'none';
+                if (lastCompletedSession) {
+                    renderSessionSummaryCard(lastCompletedSession);
+                    summaryCard.style.display = 'block';
+                } else {
+                    summaryCard.style.display = 'none';
+                }
+            }
+        }
+
+        function renderSessionSummaryCard(report) {
+            document.getElementById('sessionSummaryTitle').textContent =
+                `Session History (${report.mode} · ${report.playType === 'SIZE' ? 'BIG/SMALL' : 'COLOR'})`;
+            document.getElementById('sessionSummaryBadge').textContent = report.endedReason || 'ENDED';
+
+            document.getElementById('sumStartMoney').textContent = `₹${report.startMoney}`;
+            document.getElementById('sumEndMoney').textContent = `₹${report.endMoney}`;
+
+            const plEl = document.getElementById('sumTotalPL');
+            plEl.textContent = `${report.profitLoss >= 0 ? '+' : '-'}₹${Math.abs(report.profitLoss)}`;
+            plEl.className = `summary-pill-val ${report.profitLoss > 0 ? 'win' : report.profitLoss < 0 ? 'loss' : ''}`;
+
+            const totalRounds = report.wins + report.losses;
+            const acc = totalRounds > 0 ? Math.round((report.wins / totalRounds) * 100) : 0;
+            document.getElementById('sumWinLossMeta').textContent =
+                `Wins: ${report.wins} | Losses: ${report.losses} | Accuracy: ${acc}%`;
+            document.getElementById('sumTotalBets').textContent = `कुल चालें: ${report.rounds.length}`;
+
+            const listEl = document.getElementById('sessionRoundsContainer');
+            if (report.rounds.length === 0) {
+                listEl.innerHTML = `<div class="session-round-row"><div><strong>कोई बेट नहीं लगी</strong><div style="color:var(--text-secondary);font-size:11px;margin-top:2px;">सेशन पहली बेट लगने से पहले ही रोक दिया गया था।</div></div></div>`;
+                return;
+            }
+
+            listEl.innerHTML = report.rounds.map((r, i) => {
+                const cls = r.status.toLowerCase();
+                const deltaStr = r.status === 'WIN' ? `+₹${r.delta}` : `-₹${Math.abs(r.delta)}`;
+                return `
+                    <div class="session-round-row ${cls}">
+                        <div>
+                            <div style="font-weight:700;">#${report.rounds.length - i} · Period ${r.period} · <span style="color:var(--accent-1);">L${r.level}</span> · दांव: ₹${r.bet}</div>
+                            <div style="color:var(--text-secondary);font-size:11px;margin-top:2px;">
+                                कॉल: <strong>${r.call}</strong> · आया: <strong>${r.actualNum} (${r.actualText})</strong> · बैलेंस: ₹${r.balanceAfter}
+                            </div>
+                        </div>
+                        <div class="sr-right ${cls}">
+                            ${deltaStr}<div style="font-size:10px;opacity:0.8;">${r.status}</div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function finalizeAndStopSession(reasonText = 'STOPPED') {
+            const report = {
+                mode: activeMode,
+                playType: session.playType,
+                startMoney: session.initialMoney || 0,
+                endMoney: session.currentMoney || 0,
+                profitLoss: Number(((session.currentMoney || 0) - (session.initialMoney || 0)).toFixed(2)),
+                wins: session.wins,
+                losses: session.losses,
+                rounds: [...session.rounds],
+                endedReason: reasonText
+            };
+            lastCompletedSession = report;
+
+            session.active = false;
+            session.waitingForNextPeriod = false;
+            session.armPeriod = null;
+            session.currentLevel = 1;
+
+            renderMoneyPanel();
+            renderLiveSessionStats();
+        }
+
+        function renderMoneyPanel() {
+            const totalEl = document.getElementById('panelTotalMoney');
+            const betEl = document.getElementById('panelNextBet');
+            const plEl = document.getElementById('panelProfitLoss');
+            const lvlEl = document.getElementById('panelLevel');
+            const badgeEl = document.getElementById('sessionBadge');
+            const startBtn = document.getElementById('startWinningBtn');
+            const strip = document.getElementById('gpPlanStrip');
+
+            if (session.initialMoney === null || session.levels.length === 0) {
+                totalEl.textContent = '--';
+                betEl.textContent = '--';
+                plEl.textContent = '₹0';
+                plEl.className = 'money-val';
+                lvlEl.textContent = '- / -';
+                badgeEl.textContent = 'SELECT MONEY';
+                badgeEl.style.color = 'var(--pending-color)';
+                strip.innerHTML = `<div class="gp-step">अमाउंट चुनें<br>3x लेवल ऑटो बनेंगे</div>`;
+                return;
+            }
+
+            const nextBet = getNextBetAmount();
+            totalEl.textContent = `₹${session.currentMoney}`;
+            betEl.textContent = `₹${nextBet}`;
+
+            const pl = Number((session.currentMoney - session.initialMoney).toFixed(2));
+            session.profitLoss = pl;
+            plEl.textContent = `${pl >= 0 ? '+' : '-'}₹${Math.abs(pl)}`;
+            plEl.className = `money-val ${pl > 0 ? 'win' : pl < 0 ? 'loss' : ''}`;
+            lvlEl.textContent = `${session.currentLevel} / ${session.maxLevels}`;
+
+            if (session.active && session.waitingForNextPeriod) {
+                badgeEl.textContent = `WAIT NEXT ROUND`;
+                badgeEl.style.color = 'var(--pending-color)';
+                startBtn.classList.add('running');
+                startBtn.innerHTML = `<i class="fas fa-hourglass-half"></i> <span>WAITING NEXT ROUND (STOP)</span>`;
+            } else if (session.active) {
+                badgeEl.textContent = `LIVE · ${session.playType === 'SIZE' ? 'BIG/SMALL' : 'COLOR'}`;
+                badgeEl.style.color = 'var(--wingo-green)';
+                startBtn.classList.add('running');
+                startBtn.innerHTML = `<i class="fas fa-stop-circle"></i> <span>STOP SESSION</span>`;
+            } else {
+                badgeEl.textContent = `BASE ₹${session.levels[0]} · ${session.maxLevels} LVL`;
+                badgeEl.style.color = 'var(--accent-1)';
+                startBtn.classList.remove('running');
+                startBtn.innerHTML = `<i class="fas fa-rocket"></i> <span>START WINNING</span>`;
+            }
+
+            let html = '';
+            session.levels.forEach((amt, idx) => {
+                const lvl = idx + 1;
+                let cls = '';
+                if (session.active && !session.waitingForNextPeriod && lvl < session.currentLevel) cls = 'lost';
+                else if (lvl === session.currentLevel) cls = 'current';
+                html += `<div class="gp-step ${cls}">L${lvl}<br>₹${amt}</div>`;
+            });
+            strip.innerHTML = html;
+        }
+
+        function toggleWinningSession() {
+            ensureAudioCtx();
+            if (session.active) {
+                const finalBal = session.currentMoney;
+                const finalPL = Number((session.currentMoney - session.initialMoney).toFixed(2));
+                finalizeAndStopSession('STOPPED');
+                showNotification('सेशन रोक दिया गया — नीचे पूरी हिस्ट्री खुल गई है।', 'warning');
+                appendChatMessage(
+                    'bot',
+                    `⏹ सेशन रोक दिया गया है।\n• फाइनल बैलेंस: ₹${finalBal}\n• कुल प्रॉफिट/लॉस: ${finalPL >= 0 ? '+' : '-'}₹${Math.abs(finalPL)}\n📋 नीचे आपके पूरे सेशन की डिटेल हिस्ट्री खुल गई है।`
+                );
+                return;
+            }
+
+            const typed = Math.floor(Number(document.getElementById('customMoneyInput').value));
+            if (Number.isFinite(typed) && typed >= 10) {
+                configureMoneyPanel(typed, true);
+            } else if (session.currentMoney && session.currentMoney >= 10) {
+                configureMoneyPanel(session.currentMoney, true);
+            } else {
+                showNotification('पहले अपना अमाउंट चुनें (या चैटबॉट को बताएं)!', 'warning');
+                return;
+            }
+
+            lastCompletedSession = null;
+            session.wins = 0;
+            session.losses = 0;
+            session.streak = 0;
+            session.rounds = [];
+
+            const curPred = currentPredByMode[activeMode];
+            session.active = true;
+            session.waitingForNextPeriod = true;
+            session.armPeriod = curPred ? curPred.period : null;
+
+            renderMoneyPanel();
+            renderLiveSessionStats();
+
+            const modeLabel = session.playType === 'SIZE' ? 'BIG / SMALL' : 'COLOR (RED / GREEN)';
+            const planStr = session.levels.map(a => `₹${a}`).join(' → ');
+            const nextBet = getNextBetAmount();
+
+            showNotification(`⏳ सेशन आर्म हो गया! टाइमर खत्म होते ही अगले राउंड से बेट शुरू होगी।`, 'warning');
+
+            appendChatMessage(
+                'bot',
+                `⏳ शानदार! ₹${session.initialMoney} के साथ ${modeLabel} सेशन आर्म हो गया है!\n` +
+                `• आपका 3x प्लान (${session.maxLevels} लेवल): ${planStr}\n` +
+                `• अभी चल रहा पीरियड (${session.armPeriod || '---'}) स्किप होगा।\n` +
+                `✅ जैसे ही ऊपर का टाइमर खत्म होकर नया राउंड और नया AI प्रेडिक्शन आएगा, पहली चाल ₹${nextBet} से शुरू होगी!`
+            );
+        }
+
+        function syncConfigInputs() {
+            document.getElementById('settingsApiUrlInput').value = aiConfig.apiUrl;
+            document.getElementById('settingsModelInput').value = aiConfig.model;
+            document.getElementById('secretApiKeyInput').value = aiConfig.apiKey;
+            document.getElementById('secretApiUrlInput').value = aiConfig.apiUrl;
+            document.getElementById('secretModelInput').value = aiConfig.model;
+            document.getElementById('apiBadge').innerHTML = `<i class="fas fa-bolt"></i> ${escapeHtml(aiConfig.model)}`;
+        }
+
+        function loadState() {
+            try {
+                const savedCfg = JSON.parse(localStorage.getItem(CONFIG_STORAGE) || '{}');
+                if (savedCfg.apiUrl) aiConfig.apiUrl = savedCfg.apiUrl;
+                if (savedCfg.model) aiConfig.model = savedCfg.model;
+                if (savedCfg.apiKey) aiConfig.apiKey = savedCfg.apiKey;
+            } catch {}
+
+            try {
+                const savedHist = JSON.parse(localStorage.getItem(HISTORY_STORAGE) || '{}');
+                for (const m of Object.keys(MODES)) {
+                    if (Array.isArray(savedHist[m])) historyByMode[m] = savedHist[m];
+                }
+            } catch {}
+
+            syncConfigInputs();
+            renderMoneyPanel();
+            renderLiveSessionStats();
+        }
+
+        function saveHistory() {
+            const trimmed = {};
+            for (const m of Object.keys(MODES)) trimmed[m] = historyByMode[m].slice(0, 50);
+            localStorage.setItem(HISTORY_STORAGE, JSON.stringify(trimmed));
+        }
+
+        function updateClockAndTimer() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent =
+                now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            const totalSec = MODES[activeMode].seconds;
+            const elapsed = Math.floor(now.getTime() / 1000) % totalSec;
+            const remaining = totalSec - elapsed;
+            const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
+            const ss = String(remaining % 60).padStart(2, '0');
+            document.getElementById('countdownDisplay').textContent = `${mm}:${ss}`;
+        }
+        setInterval(updateClockAndTimer, 1000);
+
+        // ═══════════════════════════════════════════════════════════════
+        // ─── 5-LAYER QUANT ENSEMBLE ENGINE ───
+        // ═══════════════════════════════════════════════════════════════
+
+        function computeNGramSignal(arr, valA, valB) {
+            const chrono = [...arr].reverse();
+            let scoreA = 0, scoreB = 0, totalMatches = 0;
+            const matchedDetails = [];
+
+            for (let depth = 2; depth <= 5; depth++) {
+                if (chrono.length <= depth + 2) continue;
+                const needle = chrono.slice(-depth).join('-');
+                let mA = 0, mB = 0;
+                for (let i = 0; i < chrono.length - depth; i++) {
+                    const seg = chrono.slice(i, i + depth).join('-');
+                    if (seg === needle) {
+                        const nextVal = chrono[i + depth];
+                        if (nextVal === valA) mA++;
+                        else if (nextVal === valB) mB++;
+                    }
+                }
+                if (mA + mB > 0) {
+                    const weight = depth * depth;
+                    scoreA += mA * weight;
+                    scoreB += mB * weight;
+                    totalMatches += (mA + mB);
+                    matchedDetails.push(`N${depth}(${mA}${valA[0]}/${mB}${valB[0]})`);
+                }
+            }
+
+            if (scoreA + scoreB === 0) return { pick: null, prob: 50, summary: 'No exact N-gram match' };
+            const probA = Math.round((scoreA / (scoreA + scoreB)) * 100);
+            const pick = probA >= 50 ? valA : valB;
+            return {
+                pick,
+                prob: Math.max(probA, 100 - probA),
+                summary: `${pick} (${Math.max(probA, 100 - probA)}%) via ${matchedDetails.join(', ')} [${totalMatches} hits]`
+            };
+        }
+
+        function computeMarkov2ndOrder(arr, valA, valB) {
+            const chrono = [...arr].reverse();
+            if (chrono.length < 6) return { pick: null, prob: 50, summary: 'Insufficient history' };
+            const lastPair = `${chrono[chrono.length - 2]}->${chrono[chrono.length - 1]}`;
+            let cA = 0, cB = 0;
+            for (let i = 0; i < chrono.length - 2; i++) {
+                if (`${chrono[i]}->${chrono[i + 1]}` === lastPair) {
+                    if (chrono[i + 2] === valA) cA++;
+                    else if (chrono[i + 2] === valB) cB++;
+                }
+            }
+            if (cA + cB === 0) return { pick: null, prob: 50, summary: `Pair ${lastPair} unseen` };
+            const probA = Math.round((cA / (cA + cB)) * 100);
+            const pick = probA >= 50 ? valA : valB;
+            return {
+                pick,
+                prob: Math.max(probA, 100 - probA),
+                summary: `After [${lastPair}] -> ${valA}:${cA}, ${valB}:${cB} (Favors ${pick} ${Math.max(probA, 100 - probA)}%)`
+            };
+        }
+
+        function computeZScoreBias(arr, valA, valB) {
+            const calcZ = (slice) => {
+                const n = slice.length;
+                if (n < 4) return 0;
+                const countA = slice.filter(x => x === valA).length;
+                return (countA - n * 0.5) / Math.sqrt(n * 0.25);
+            };
+            const z6 = calcZ(arr.slice(0, 6));
+            const z12 = calcZ(arr.slice(0, 12));
+            const z24 = calcZ(arr.slice(0, 24));
+            const compositeZ = (z6 * 0.45) + (z12 * 0.35) + (z24 * 0.20);
+
+            let pick = null, strength = 50;
+            if (Math.abs(compositeZ) >= 0.65) {
+                pick = compositeZ > 0 ? valB : valA;
+                strength = Math.min(84, Math.round(55 + Math.abs(compositeZ) * 14));
+            }
+            return {
+                z6: Number(z6.toFixed(2)),
+                z12: Number(z12.toFixed(2)),
+                compositeZ: Number(compositeZ.toFixed(2)),
+                pick,
+                prob: strength,
+                summary: `Z-Score=${compositeZ.toFixed(2)} (z6:${z6.toFixed(1)}, z12:${z12.toFixed(1)}) -> ${pick ? `Reversion to ${pick}` : 'Balanced'}`
+            };
+        }
+
+        function detectStructuralRegime(arr, valA, valB) {
+            const opp = (v) => (v === valA ? valB : valA);
+            if (arr.length < 4) return { name: 'INIT', pick: arr[0] || valA, prob: 55 };
+            const [a, b, c, d, e, f] = arr;
+
+            if (a === b && b === c) {
+                let len = 3;
+                while (len < arr.length && arr[len] === a) len++;
+                const pick = len >= 5 ? opp(a) : a;
+                return { name: `DRAGON-${len}x(${a})`, pick, prob: len >= 5 ? 74 : 70 };
+            }
+            if (a !== b && b !== c && c !== d) {
+                return { name: 'ZIG-ZAG(ABAB)', pick: b, prob: 73 };
+            }
+            if (a === b && b !== c && c === d) {
+                return { name: 'DOUBLE(AABB)', pick: c, prob: 72 };
+            }
+            if (a !== b && b === c && c !== d) {
+                return { name: 'PAIR-FORMING(ABB)', pick: a, prob: 67 };
+            }
+            if (e && a === b && b !== c && c !== d && d === e) {
+                return { name: '2-1-2 CYCLE', pick: c, prob: 69 };
+            }
+            if (f && a !== b && b === c && c === d) {
+                return { name: 'POST-DRAGON-FLIP', pick: a, prob: 64 };
+            }
+            return { name: 'MIXED', pick: null, prob: 50 };
+        }
+
+        function evaluateLiveMarketRegime(arr) {
+            let trendWins = 0, revertWins = 0, pairs = 0;
+            const limit = Math.min(12, arr.length - 1);
+            for (let i = 0; i < limit; i++) {
+                if (arr[i] === arr[i + 1]) trendWins++;
+                else revertWins++;
+                pairs++;
+            }
+            const regime = trendWins > revertWins + 1 ? 'TRENDING' : revertWins > trendWins + 1 ? 'CHOPPY/REVERTING' : 'NEUTRAL';
+            return { trendWins, revertWins, regime, summary: `${regime} (Follow:${trendWins}/${pairs}, Flip:${revertWins}/${pairs})` };
+        }
+
+        function runQuantEnsemble(arr, valA, valB) {
+            const ngram = computeNGramSignal(arr, valA, valB);
+            const markov2 = computeMarkov2ndOrder(arr, valA, valB);
+            const zscore = computeZScoreBias(arr, valA, valB);
+            const regime = detectStructuralRegime(arr, valA, valB);
+            const meta = evaluateLiveMarketRegime(arr);
+
+            let voteA = 0, voteB = 0;
+            const addVote = (pick, prob, weight) => {
+                if (!pick) return;
+                const edge = Math.max(5, prob - 50);
+                if (pick === valA) voteA += edge * weight;
+                else voteB += edge * weight;
+            };
+
+            const trendW = meta.regime === 'TRENDING' ? 1.35 : 0.9;
+            const revertW = meta.regime === 'CHOPPY/REVERTING' ? 1.35 : 0.9;
+
+            addVote(ngram.pick, ngram.prob, 1.4);
+            addVote(markov2.pick, markov2.prob, 1.3);
+            addVote(zscore.pick, zscore.prob, 1.1 * revertW);
+            addVote(regime.pick, regime.prob, 1.35 * (regime.name.startsWith('DRAGON') ? trendW : revertW));
+
+            const total = voteA + voteB;
+            const consensusPick = total === 0 ? (arr[0] === valA ? valB : valA) : (voteA >= voteB ? valA : valB);
+            const rawConf = total === 0 ? 60 : Math.round(52 + (Math.abs(voteA - voteB) / total) * 34);
+
+            return {
+                consensusPick,
+                consensusConf: Math.min(89, Math.max(60, rawConf)),
+                ngram, markov2, zscore, regime, meta
+            };
+        }
+
+        function analyzeFullQuantTelemetry(recentList, modeKey) {
+            const sample = recentList.slice(0, 60).map(r => {
+                const num = Number(r.number);
+                return {
+                    period: String(r.issueNumber).slice(-5),
+                    num,
+                    size: num >= 5 ? 'BIG' : 'SMALL',
+                    color: getWingoColor(num).main
+                };
+            });
+
+            const sizeArr = sample.map(s => s.size);
+            const colorArr = sample.map(s => s.color);
+
+            const sizeQuant = runQuantEnsemble(sizeArr, 'BIG', 'SMALL');
+            const colorQuant = runQuantEnsemble(colorArr, 'RED', 'GREEN');
+
+            const freq = Array(10).fill(0);
+            sample.slice(0, 30).forEach(s => { if (s.num >= 0 && s.num <= 9) freq[s.num]++; });
+            const hotDigits = [...freq.keys()].sort((a, b) => freq[b] - freq[a]).slice(0, 3);
+            const coldDigits = [...freq.keys()].sort((a, b) => freq[a] - freq[b]).slice(0, 3);
+
+            const recentAiPerf = (historyByMode[modeKey] || [])
+                .filter(h => h.resultStatus === 'WIN' || h.resultStatus === 'LOSS')
+                .slice(0, 8)
+                .map(h => ({ p: h.period, pred: `${h.prediction}/${h.color}`, actual: h.result, status: h.resultStatus }));
+
+            let consecutiveLosses = 0;
+            for (const r of recentAiPerf) { if (r.status === 'LOSS') consecutiveLosses++; else break; }
+
+            return {
+                sample, sizeQuant, colorQuant, hotDigits, coldDigits, recentAiPerf, consecutiveLosses
+            };
+        }
+
+        function pickMatchingNumber(size, color, hotDigits = []) {
+            const candidates = [];
+            for (let n = 0; n <= 9; n++) {
+                if ((n >= 5 ? 'BIG' : 'SMALL') === size && getWingoColor(n).main === color) candidates.push(n);
+            }
+            if (candidates.length === 0) return size === 'BIG' ? 7 : 2;
+            const hotMatch = candidates.find(c => hotDigits.includes(c));
+            return hotMatch !== undefined ? hotMatch : candidates[Math.floor(Math.random() * candidates.length)];
+        }
+
+        function localQuantBackup(recentList, modeKey, errorReason = 'AI unavailable') {
+            if (!recentList || recentList.length === 0) {
+                return {
+                    prediction: 'BIG', color: 'GREEN', number: 7, confidence: 62,
+                    reason: 'AI उपलब्ध न होने के कारण Quant बैकअप इंजन ने प्रारंभिक डेटा का विश्लेषण किया।',
+                    sourceType: 'engine',
+                    sourceLabel: 'QUANT BACKUP',
+                    sourceDetail: `AI फ़ेल (${errorReason}) → 5-लेयर Quant Backup चालू है`
+                };
+            }
+            const q = analyzeFullQuantTelemetry(recentList, modeKey);
+            const predSize = q.sizeQuant.consensusPick;
+            const predColor = q.colorQuant.consensusPick;
+            const num = pickMatchingNumber(predSize, predColor, q.hotDigits);
+            const conf = Math.round((q.sizeQuant.consensusConf + q.colorQuant.consensusConf) / 2);
+
+            return {
+                prediction: predSize,
+                color: predColor,
+                number: num,
+                confidence: conf,
+                reason: `[Quant Backup] ${q.sizeQuant.regime.name} + N-Gram/Markov कंसेंसस से ${predSize} · ${predColor} (${num}) चुना गया।`,
+                sourceType: 'engine',
+                sourceLabel: 'QUANT BACKUP',
+                sourceDetail: `AI फ़ेल (${errorReason}) → 5-लेयर Quant Backup सक्रिय है`
+            };
+        }
+
+        async function askAutonomousAgent(recentList, nextPeriod, modeShort) {
+            const key = (aiConfig.apiKey || '').trim();
+            if (!key) return localQuantBackup(recentList, modeShort, 'No API Key');
+
+            const q = analyzeFullQuantTelemetry(recentList, modeShort);
+            const last18 = q.sample.slice(0, 18).map(s => `${s.num}(${s.size[0]}/${s.color[0]})`).join(', ');
+
+            const prompt = [
+                `You are a Grandmaster Quantitative Forecaster for WinGo ${modeShort}.`,
+                `Rules: 0-4=SMALL, 5-9=BIG. Colors: 1,3,5,7,9=GREEN; 0,2,4,6,8=RED.`,
+                `Target Next Period: ${String(nextPeriod).slice(-5)} | Sample Size: ${q.sample.length} live rounds`,
+                ``,
+                `=== 5-LAYER QUANTITATIVE ENSEMBLE REPORT ===`,
+                `Recent 18 Sequence (newest first): ${last18}`,
+                ``,
+                `[SIZE (BIG/SMALL) SIGNALS]:`,
+                `- 1. N-Gram Exact Match: ${q.sizeQuant.ngram.summary}`,
+                `- 2. 2nd-Order Markov:   ${q.sizeQuant.markov2.summary}`,
+                `- 3. Z-Score Reversion:  ${q.sizeQuant.zscore.summary}`,
+                `- 4. Structural Regime:  ${q.sizeQuant.regime.name} (Hint: ${q.sizeQuant.regime.pick || 'None'}, ${q.sizeQuant.regime.prob}%)`,
+                `- 5. Live Market Regime: ${q.sizeQuant.meta.summary}`,
+                `=> SIZE QUANT CONSENSUS: ${q.sizeQuant.consensusPick} (${q.sizeQuant.consensusConf}%)`,
+                ``,
+                `[COLOR (RED/GREEN) SIGNALS]:`,
+                `- 1. N-Gram Exact Match: ${q.colorQuant.ngram.summary}`,
+                `- 2. 2nd-Order Markov:   ${q.colorQuant.markov2.summary}`,
+                `- 3. Z-Score Reversion:  ${q.colorQuant.zscore.summary}`,
+                `- 4. Structural Regime:  ${q.colorQuant.regime.name} (Hint: ${q.colorQuant.regime.pick || 'None'}, ${q.colorQuant.regime.prob}%)`,
+                `- 5. Live Market Regime: ${q.colorQuant.meta.summary}`,
+                `=> COLOR QUANT CONSENSUS: ${q.colorQuant.consensusPick} (${q.colorQuant.consensusConf}%)`,
+                ``,
+                `[DIGITS & SELF-CORRECTION]:`,
+                `- Hot Digits: [${q.hotDigits.join(',')}] | Cold Digits: [${q.coldDigits.join(',')}]`,
+                `- Your Last 8 Predictions: ${JSON.stringify(q.recentAiPerf)} (Consecutive Losses: ${q.consecutiveLosses})`,
+                ``,
+                `DECISION PROTOCOL:`,
+                `1. Synthesize all 5 quantitative layers for SIZE and COLOR independently. Prioritize high-agreement signals (N-Gram + 2nd-Order Markov + Structural Regime).`,
+                `2. If Consecutive Losses >= 2, audit why your last 2 calls failed and adapt immediately instead of repeating the losing bias.`,
+                `3. Select a matching digit 0-9 (preferring hot or balanced digits matching your size+color).`,
+                `4. Return STRICT JSON ONLY without markdown: {"prediction":"BIG" or "SMALL","color":"RED" or "GREEN","number":0-9,"confidence":65-93,"reason":"1 crisp Hindi sentence stating the exact pattern/quant signal"}`
+            ].join('\n');
+
+            try {
+                const text = await callUniversalAI(
+                    [
+                        { role: 'system', content: 'You are an elite, ultra-disciplined quantitative ensemble AI. Respond with STRICT valid JSON only.' },
+                        { role: 'user', content: prompt }
+                    ],
+                    { temperature: 0.05 }
+                );
+
+                const cleaned = text.replace(/```json|```/gi, '').trim();
+                const match = cleaned.match(/\{[\s\S]*\}/);
+                if (!match) throw new Error('Invalid AI JSON');
+
+                const parsed = JSON.parse(match[0]);
+                const predSize = String(parsed.prediction || '').toUpperCase() === 'SMALL' ? 'SMALL' : 'BIG';
+                const predColor = String(parsed.color || '').toUpperCase() === 'RED' ? 'RED' : 'GREEN';
+                let num = Number(parsed.number);
+                if (!Number.isInteger(num) || num < 0 || num > 9 || (num >= 5 ? 'BIG' : 'SMALL') !== predSize || getWingoColor(num).main !== predColor) {
+                    num = pickMatchingNumber(predSize, predColor, q.hotDigits);
+                }
+                let conf = Number(parsed.confidence);
+                if (!Number.isFinite(conf) || conf < 58 || conf > 95) conf = q.sizeQuant.consensusConf;
+
+                const providerLabel = getProviderLabel(aiConfig.apiUrl);
+                return {
+                    prediction: predSize,
+                    color: predColor,
+                    number: num,
+                    confidence: Math.round(conf),
+                    reason: String(parsed.reason || `${providerLabel}: 5-लेयर Quant Ensemble (${q.sizeQuant.regime.name}) से सटीक विश्लेषण।`),
+                    sourceType: 'ai',
+                    sourceLabel: `${providerLabel} · QUANT`,
+                    sourceDetail: `${aiConfig.model} · ${q.sample.length} राउंड 5-लेयर Quant विश्लेषण`
+                };
+            } catch (err) {
+                return localQuantBackup(recentList, modeShort, err.message || 'Network Error');
+            }
+        }
+
+        async function fetchModeData(modeKey) {
+            try {
+                const res = await fetchWithTimeout(`${MODES[modeKey].url}?ts=${Date.now()}`, {}, 6000);
+                const data = await res.json();
+                const list = data?.data?.list;
+                if (Array.isArray(list) && list.length > 0) {
+                    if (modeKey === activeMode) {
+                        document.getElementById('liveStatusText').textContent = 'Live Sync';
+                    }
+                    const existing = recentLiveByMode[modeKey] || [];
+                    const seen = new Set();
+                    const merged = [];
+                    for (const item of [...list, ...existing]) {
+                        const id = String(item.issueNumber);
+                        if (!seen.has(id)) {
+                            seen.add(id);
+                            merged.push(item);
+                        }
+                        if (merged.length >= 80) break;
+                    }
+                    recentLiveByMode[modeKey] = merged;
+                    return merged;
+                }
+                return null;
+            } catch {
+                if (modeKey === activeMode) {
+                    document.getElementById('liveStatusText').textContent = 'Reconnecting...';
+                }
+                return null;
+            }
+        }
+
+        function resolvePending(modeKey, latestItem) {
+            const issueStr = String(latestItem.issueNumber);
+            if (lastResolvedByMode[modeKey] === issueStr) return;
+
+            const shortPeriod = issueStr.slice(-5);
+            const actualNum = Number(latestItem.number);
+            const actualSize = actualNum >= 5 ? 'BIG' : 'SMALL';
+            const actualColor = getWingoColor(actualNum).main;
+            const list = historyByMode[modeKey];
+
+            const idx = list.findIndex(h => h.resultStatus === 'Pending' && h.period === shortPeriod);
+            if (idx !== -1) {
+                const item = list[idx];
+                const playTypeUsed = item.playType || session.playType;
+                const isWin = playTypeUsed === 'COLOR'
+                    ? (item.color === actualColor)
+                    : (item.prediction === actualSize);
+
+                item.result = actualNum;
+                item.resultStatus = isWin ? 'WIN' : 'LOSS';
+
+                if (modeKey === activeMode && session.active && item.sessionBet > 0) {
+                    const betPlayed = item.sessionBet;
+                    const levelPlayed = item.sessionLevel || session.currentLevel;
+                    const callUsed = playTypeUsed === 'COLOR' ? item.color : item.prediction;
+
+                    if (isWin) {
+                        playWinSound();
+                        const netGain = Number((betPlayed * 0.96).toFixed(2));
+                        session.currentMoney = Number((session.currentMoney + netGain).toFixed(2));
+                        session.wins++;
+                        session.streak++;
+                        session.currentLevel = 1;
+
+                        session.rounds.unshift({
+                            period: shortPeriod,
+                            mode: modeKey,
+                            level: levelPlayed,
+                            bet: betPlayed,
+                            playType: playTypeUsed,
+                            call: callUsed,
+                            actualNum,
+                            actualText: `${actualSize} · ${actualColor}`,
+                            status: 'WIN',
+                            delta: netGain,
+                            balanceAfter: session.currentMoney
+                        });
+
+                        renderMoneyPanel();
+                        renderLiveSessionStats();
+
+                        showNotification(`WIN! +₹${netGain} | बैलेंस: ₹${session.currentMoney}`, 'win');
+                        appendChatMessage(
+                            'bot',
+                            `🎉 जीत गए भाई! (पीरियड ${shortPeriod} → ${actualNum} · ${actualSize} · ${actualColor})\n` +
+                            `• दांव (L${levelPlayed}): ₹${betPlayed} | प्रॉफिट: +₹${netGain}\n` +
+                            `• नया बैलेंस: ₹${session.currentMoney} (P/L: ${session.profitLoss >= 0 ? '+' : '-'}₹${Math.abs(session.profitLoss)})\n` +
+                            `✅ अब वापस लेवल 1 (₹${getNextBetAmount(1)}) से रीस्टार्ट करेंगे।`,
+                            'alert-win'
+                        );
+                    } else {
+                        playLossSound();
+                        session.currentMoney = Math.max(0, Number((session.currentMoney - betPlayed).toFixed(2)));
+                        session.losses++;
+                        session.streak = 0;
+
+                        session.rounds.unshift({
+                            period: shortPeriod,
+                            mode: modeKey,
+                            level: levelPlayed,
+                            bet: betPlayed,
+                            playType: playTypeUsed,
+                            call: callUsed,
+                            actualNum,
+                            actualText: `${actualSize} · ${actualColor}`,
+                            status: 'LOSS',
+                            delta: -betPlayed,
+                            balanceAfter: session.currentMoney
+                        });
+
+                        // ─── AUTO-REBUILD STRATEGY UNTIL BALANCE < ₹1 ───
+                        if (session.currentMoney < 1) {
+                            const finalBal = session.currentMoney;
+                            finalizeAndStopSession('BALANCE < ₹1');
+                            showNotification('बैलेंस ₹1 से कम हो गया — सेशन समाप्त।', 'loss');
+                            appendChatMessage(
+                                'bot',
+                                `🙏 माफ़ कीजिए दोस्त, मैं आपसे दिल से सॉरी बोलता हूँ।\n` +
+                                `• पीरियड ${shortPeriod} में ${actualNum} (${actualSize} · ${actualColor}) आ गया और आपका बैलेंस ₹1 से कम (₹${finalBal}) हो गया है।\n` +
+                                `• कृपया अभी थोड़ा ब्रेक लें और आप दोबारा बाद में ट्राई करें। नीचे आपके पूरे सेशन की हिस्ट्री खुल गई है।`,
+                                'alert-loss'
+                            );
+                        } else if (session.currentLevel < session.maxLevels && getNextBetAmount(session.currentLevel + 1) >= 1) {
+                            session.currentLevel++;
+                            const nextBet = getNextBetAmount(session.currentLevel);
+                            renderMoneyPanel();
+                            renderLiveSessionStats();
+
+                            showNotification(`LOSS! अगला 3x दांव: ₹${nextBet} (L${session.currentLevel}/${session.maxLevels})`, 'loss');
+                            appendChatMessage(
+                                'bot',
+                                `⚠️ पीरियड ${shortPeriod} में ${actualNum} (${actualSize} · ${actualColor}) आ गया (-₹${betPlayed})।\n` +
+                                `• बचा बैलेंस: ₹${session.currentMoney}\n` +
+                                `📈 3x रिकवरी (लेवल ${session.currentLevel}/${session.maxLevels}): अगली चाल पर ₹${nextBet} लगाएं!`,
+                                'alert-loss'
+                            );
+                        } else {
+                            const remAmt = Math.floor(session.currentMoney);
+                            const newLevels = buildDynamicLevels(remAmt);
+                            session.levels = newLevels;
+                            session.maxLevels = newLevels.length;
+                            session.currentLevel = 1;
+
+                            const nextBet = getNextBetAmount(1);
+                            const newPlanStr = newLevels.map(a => `₹${a}`).join(' → ');
+                            renderMoneyPanel();
+                            renderLiveSessionStats();
+
+                            showNotification(`🔄 सभी लेवल पूरे! बचे ₹${session.currentMoney} से नया ${session.maxLevels}-लेवल प्लान बना।`, 'warning');
+                            appendChatMessage(
+                                'bot',
+                                `⚠️ पीरियड ${shortPeriod} में ${actualNum} (${actualSize} · ${actualColor}) आ गया (-₹${betPlayed}) और पिछले सभी लेवल पूरे हो गए।\n` +
+                                `🔄 लेकिन चिंता मत करो! आपके बचे बैलेंस ₹${session.currentMoney} से AI ने नया ${session.maxLevels}-लेवल प्लान बना दिया है: ${newPlanStr}\n` +
+                                `👉 अगली चाल (नया लेवल 1/${session.maxLevels}) पर ₹${nextBet} से जारी रखेंगे!`,
+                                'alert-loss'
+                            );
+                        }
+                    }
+                }
+
+                lastResolvedByMode[modeKey] = issueStr;
+                saveHistory();
+            }
+        }
+
+        function renderRecentBalls(list) {
+            document.getElementById('recentBallsStrip').innerHTML = list.slice(0, 14).map(r => {
+                const n = Number(r.number);
+                const c = getWingoColor(n);
+                return `<div class="ball ${c.css}" title="Period ${String(r.issueNumber).slice(-5)} · ${c.label}">${n}</div>`;
+            }).join('');
+        }
+
+        async function syncAndAnalyze(force = false) {
+            if (isAnalyzing) {
+                if (force) pendingForceResync = true;
+                return;
+            }
+            isAnalyzing = true;
+            const modeKey = activeMode;
+
+            try {
+                const list = await fetchModeData(modeKey);
+                if (!list || modeKey !== activeMode) return;
+
+                renderRecentBalls(list);
+                const latest = list[0];
+                resolvePending(modeKey, latest);
+
+                let nextFull;
+                try { nextFull = (BigInt(latest.issueNumber) + 1n).toString(); }
+                catch { nextFull = String(Number(latest.issueNumber) + 1); }
+                const nextShort = nextFull.slice(-5);
+
+                const existing = currentPredByMode[modeKey];
+                if (!force && existing && existing.period === nextShort) {
+                    renderCurrentPrediction(existing);
+                    renderHistoryTab();
+                    return;
+                }
+
+                let justActivatedLive = false;
+                if (modeKey === activeMode && session.active && session.waitingForNextPeriod && nextShort !== session.armPeriod) {
+                    session.waitingForNextPeriod = false;
+                    session.armPeriod = null;
+                    justActivatedLive = true;
+                    renderMoneyPanel();
+                    renderLiveSessionStats();
+                }
+
+                document.getElementById('periodDisplay').textContent = nextShort;
+                document.getElementById('dualPredDisplay').innerHTML = `<span class="pred-pill">QUANT AI...</span>`;
+                updateTopEnginePanel('thinking', '5-Layer Quant AI Analyzing...', 'QUANT AI', `Period ${nextShort} के लिए ${list.length} राउंड्स का डीप विश्लेषण...`);
+
+                const aiOut = await askAutonomousAgent(list, nextFull, modeKey);
+                const predObj = { period: nextShort, ...aiOut };
+                currentPredByMode[modeKey] = predObj;
+
+                if (modeKey === activeMode) {
+                    renderCurrentPrediction(predObj);
+                }
+
+                const isLiveBettingNow = (modeKey === activeMode && session.active && !session.waitingForNextPeriod);
+                const betForRound = isLiveBettingNow ? getNextBetAmount() : 0;
+                const levelForRound = isLiveBettingNow ? session.currentLevel : 0;
+                const hist = historyByMode[modeKey];
+                const existingPending = hist.find(h => h.period === nextShort && h.resultStatus === 'Pending');
+
+                if (!existingPending) {
+                    hist.unshift({
+                        period: nextShort,
+                        prediction: aiOut.prediction,
+                        color: aiOut.color,
+                        predictedNumber: aiOut.number,
+                        playType: session.playType,
+                        sessionBet: betForRound,
+                        sessionLevel: levelForRound,
+                        result: '-',
+                        resultStatus: 'Pending'
+                    });
+                    saveHistory();
+
+                    if (isLiveBettingNow && betForRound > 0) {
+                        const callText = session.playType === 'COLOR'
+                            ? `${aiOut.color} (${aiOut.number})`
+                            : `${aiOut.prediction} (${aiOut.number})`;
+                        const headerLine = justActivatedLive
+                            ? `🚀 नया राउंड शुरू! बेटिंग LIVE हो गई (${modeKey} · पीरियड ${nextShort}):`
+                            : `🎯 नया सिग्नल (${modeKey} · पीरियड ${nextShort} · ${aiOut.sourceLabel}):`;
+
+                        if (justActivatedLive) {
+                            showNotification(`🚀 बेटिंग शुरू! पीरियड ${nextShort} → ₹${betForRound}`, 'win');
+                        }
+                        appendChatMessage(
+                            'bot',
+                            `${headerLine}\n` +
+                            `• अनुमान: ${callText} (${aiOut.confidence}%)\n` +
+                            `• लेवल ${session.currentLevel}/${session.maxLevels} → अभी लगाएं: ₹${betForRound}`,
+                            justActivatedLive ? 'alert-win' : ''
+                        );
+                    }
+                } else if (force) {
+                    existingPending.prediction = aiOut.prediction;
+                    existingPending.color = aiOut.color;
+                    existingPending.predictedNumber = aiOut.number;
+                    saveHistory();
+                }
+
+                if (modeKey === activeMode) {
+                    renderHistoryTab();
+                }
+            } finally {
+                isAnalyzing = false;
+                if (pendingForceResync) {
+                    pendingForceResync = false;
+                    syncAndAnalyze(true);
+                }
+            }
+        }
+
+        function renderCurrentPrediction(predObj) {
+            if (!predObj) return;
+            document.getElementById('periodDisplay').textContent = predObj.period;
+            const numColor = getWingoColor(predObj.number);
+            document.getElementById('dualPredDisplay').innerHTML = `
+                <span class="pred-pill ${predObj.prediction.toLowerCase()}">${predObj.prediction}</span>
+                <span class="pred-pill ${predObj.color.toLowerCase()}">${predObj.color}</span>
+                <span class="pred-num-orb ${numColor.css}">${predObj.number}</span>
+            `;
+            document.getElementById('confidenceFill').style.width = `${predObj.confidence}%`;
+            document.getElementById('confidenceValue').textContent = `Confidence: ${predObj.confidence}%`;
+            document.getElementById('aiReasonText').textContent = predObj.reason;
+            document.getElementById('sourceTag').textContent = predObj.sourceLabel || 'LIVE';
+
+            if (predObj.sourceType === 'ai') {
+                updateTopEnginePanel('ai', 'Prediction by: AI', predObj.sourceLabel, predObj.sourceDetail);
+            } else {
+                updateTopEnginePanel('engine', 'Prediction by: Quant Backup', 'BACKUP ONLY', predObj.sourceDetail);
+            }
+        }
+
+        function renderHistoryTab() {
+            const list = historyByMode[activeMode];
+            const container = document.getElementById('historyContainer');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="history-item pending"><div><div class="history-period">कोई हिस्ट्री नहीं (${activeMode})</div><div class="history-detail">लाइव डेटा का इंतज़ार है...</div></div></div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(item => {
+                const cls = item.resultStatus.toLowerCase();
+                const icon = cls === 'win' ? 'fa-trophy' : cls === 'loss' ? 'fa-skull' : 'fa-spinner';
+                const resText = item.result !== '-'
+                    ? `${item.result} (${Number(item.result) >= 5 ? 'BIG' : 'SMALL'} · ${getWingoColor(item.result).main})`
+                    : 'Waiting...';
+                const betTag = item.sessionBet ? ` · ₹${item.sessionBet}` : '';
+                return `
+                    <div class="history-item ${cls}">
+                        <div>
+                            <div class="history-period">Period: ${item.period}${betTag} · <span style="font-size:11px;opacity:0.8;">${item.resultStatus}</span></div>
+                            <div class="history-detail">AI: <strong>${item.prediction} / ${item.color || '-'} (${item.predictedNumber})</strong> · Actual: <strong>${resText}</strong></div>
+                        </div>
+                        <div class="history-badge ${cls}"><i class="fas ${icon}"></i></div>
+                    </div>`;
+            }).join('');
+        }
+
+        // ─── FRIENDLY ALL-ROUNDER AI CHATBOT (SILENT — NO SOUND) ───
+        function detectBudgetFromMessage(text) {
+            const lower = text.toLowerCase();
+            const hasMoneyKeyword = /(rs|rupay|rupee|₹|budget|paas|pass|money|paisa|start|shuru|khelna|lagana|wallet|balance)/i.test(lower);
+            if (!hasMoneyKeyword) return null;
+            const numMatch = lower.match(/\b(\d{2,6})\b/);
+            if (!numMatch) return null;
+            const val = Number(numMatch[1]);
+            return (val >= 10 && val <= 1000000) ? val : null;
+        }
+
+        async function sendUserChatMessage() {
+            const input = document.getElementById('chatUserInput');
+            const userText = input.value.trim();
+            if (!userText) return;
+
+            input.value = '';
+            appendChatMessage('user', userText);
+
+            const detectedBudget = detectBudgetFromMessage(userText);
+            let panelAutoUpdatedNote = '';
+            if (detectedBudget && !session.active) {
+                configureMoneyPanel(detectedBudget, true);
+                const planStr = session.levels.map(a => `₹${a}`).join(' → ');
+                panelAutoUpdatedNote = `[System Note: You just configured the user's Money Panel to ₹${detectedBudget} with ${session.maxLevels} dynamic 3x levels (${planStr}). Tell them it's set and when they click START WINNING, Live Stats will open and betting will start cleanly from the next round.]`;
+            }
+
+            const curPred = currentPredByMode[activeMode];
+            const selectedLang = document.getElementById('chatLangSelect').value;
+
+            const systemInstruction = [
+                `You are a warm, witty, super-friendly AI companion & WinGo Bot Pro assistant.`,
+                `PERSONALITY: Chat naturally about anything the user wants (jokes, coding, study, life, YouTube, etc.) — don't force game talk unless they ask.`,
+                `LANGUAGE: If user writes in Hinglish or Hindi, ALWAYS reply in natural Hindi (Devanagari). Otherwise match their language or ${selectedLang} (supports 12 languages).`,
+                `LIVE CONTEXT: Mode=${activeMode}, PlayType=${session.playType}, Prediction=${curPred ? `${curPred.prediction}/${curPred.color} (${curPred.number}) via ${curPred.sourceLabel}` : 'Loading'}, Wallet=${session.currentMoney ? '₹'+session.currentMoney : 'Not set'}, Levels=${session.maxLevels || 'Not set'}.`,
+                `Strategy Rule: <₹800 starts at ₹1 (3x), ₹800-₹7999 starts at ₹10 (3x), ₹8000-₹79999 starts at ₹100 (3x). If all levels finish and balance >= ₹1, AI automatically rebuilds a new plan from the remaining balance until balance < ₹1.`,
+                panelAutoUpdatedNote
+            ].join('\n');
+
+            chatConversation.push({ role: 'user', content: userText });
+            if (chatConversation.length > 16) chatConversation = chatConversation.slice(-16);
+
+            try {
+                const reply = await callUniversalAI(
+                    [
+                        { role: 'system', content: systemInstruction },
+                        ...chatConversation
+                    ],
+                    { temperature: 0.7 }
+                );
+                chatConversation.push({ role: 'assistant', content: reply });
+                appendChatMessage('bot', reply);
+            } catch (err) {
+                if (detectedBudget) {
+                    const planStr = session.levels.map(a => `₹${a}`).join(' → ');
+                    appendChatMessage('bot', `बढ़िया! ₹${detectedBudget} के लिए ${session.maxLevels} लेवल सेट हो गए हैं (${planStr})। अब START WINNING दबाएं—अगले नए राउंड से बेटिंग शुरू होगी!`);
+                } else {
+                    appendChatMessage('bot', `अभी AI सर्वर से कनेक्ट नहीं हो पा रहा (${err.message})। आप Ctrl+O दबाकर API Key / URL चेक कर सकते हैं।`);
+                }
+            }
+        }
+
+        document.getElementById('secretApiKeyInput').addEventListener('input', function() {
+            const k = this.value.trim();
+            const urlInp = document.getElementById('secretApiUrlInput');
+            const modInp = document.getElementById('secretModelInput');
+            if (k.startsWith('gsk_')) {
+                urlInp.value = PROVIDER_PRESETS['groq-70b'].apiUrl;
+                if (!modInp.value || !modInp.value.includes('llama')) modInp.value = PROVIDER_PRESETS['groq-70b'].model;
+            } else if (k.startsWith('sk-or-')) {
+                urlInp.value = PROVIDER_PRESETS['openrouter'].apiUrl;
+                modInp.value = PROVIDER_PRESETS['openrouter'].model;
+            } else if (k.startsWith('sk-')) {
+                urlInp.value = PROVIDER_PRESETS['openai'].apiUrl;
+                modInp.value = PROVIDER_PRESETS['openai'].model;
+            } else if (k.startsWith('AIza')) {
+                urlInp.value = PROVIDER_PRESETS['gemini'].apiUrl;
+                modInp.value = PROVIDER_PRESETS['gemini'].model;
+            }
+        });
+
+        function openSecretApiModal() {
+            syncConfigInputs();
+            document.getElementById('secretApiModal').classList.add('open');
+            setTimeout(() => document.getElementById('secretApiKeyInput').focus(), 50);
+        }
+
+        function closeSecretApiModal() {
+            document.getElementById('secretApiModal').classList.remove('open');
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') {
+                e.preventDefault();
+                openSecretApiModal();
+            } else if (e.key === 'Escape') {
+                closeSecretApiModal();
+            }
+        });
+
+        document.getElementById('closeApiModalBtn').addEventListener('click', closeSecretApiModal);
+        document.getElementById('secretApiModal').addEventListener('click', (e) => {
+            if (e.target.id === 'secretApiModal') closeSecretApiModal();
+        });
+
+        document.getElementById('toggleSecretKeyBtn').addEventListener('click', function() {
+            const inp = document.getElementById('secretApiKeyInput');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+            this.querySelector('i').className = inp.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+        });
+
+        document.getElementById('saveSecretApiBtn').addEventListener('click', () => {
+            const newKey = document.getElementById('secretApiKeyInput').value.trim();
+            const newUrl = document.getElementById('secretApiUrlInput').value.trim();
+            const newModel = document.getElementById('secretModelInput').value.trim();
+
+            aiConfig.apiKey = newKey || DEFAULT_AI_CONFIG.apiKey;
+            aiConfig.apiUrl = newUrl || DEFAULT_AI_CONFIG.apiUrl;
+            aiConfig.model = newModel || DEFAULT_AI_CONFIG.model;
+
+            localStorage.setItem(CONFIG_STORAGE, JSON.stringify(aiConfig));
+            syncConfigInputs();
+            closeSecretApiModal();
+            showNotification(`${getProviderLabel(aiConfig.apiUrl)} अपडेट हो गया!`, 'win');
+            syncAndAnalyze(true);
+        });
+
+        document.getElementById('providerPresetSelect').addEventListener('change', function() {
+            const preset = PROVIDER_PRESETS[this.value];
+            if (preset) {
+                document.getElementById('settingsApiUrlInput').value = preset.apiUrl;
+                document.getElementById('settingsModelInput').value = preset.model;
+            }
+        });
+
+        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+            const newUrl = document.getElementById('settingsApiUrlInput').value.trim();
+            const newModel = document.getElementById('settingsModelInput').value.trim();
+            if (newUrl) aiConfig.apiUrl = newUrl;
+            if (newModel) aiConfig.model = newModel;
+            localStorage.setItem(CONFIG_STORAGE, JSON.stringify(aiConfig));
+            syncConfigInputs();
+            showNotification('AI Configuration अपडेट हो गया!', 'win');
+            syncAndAnalyze(true);
+        });
+
+        document.getElementById('retryAiBtn').addEventListener('click', () => {
+            showNotification(`${getProviderLabel(aiConfig.apiUrl)} को फिर से कनेक्ट किया जा रहा है...`, 'warning');
+            syncAndAnalyze(true);
+        });
+
+        document.getElementById('soundToggleBtn').addEventListener('click', function() {
+            ensureAudioCtx();
+            soundEnabled = !soundEnabled;
+            this.classList.toggle('muted', !soundEnabled);
+            this.querySelector('i').className = soundEnabled ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
+            showNotification(soundEnabled ? 'Profit/Loss Sound ON' : 'Profit/Loss Sound OFF', 'warning');
+        });
+
+        document.getElementById('testWinSoundBtn').addEventListener('click', () => { ensureAudioCtx(); playWinSound(); });
+        document.getElementById('testLossSoundBtn').addEventListener('click', () => { ensureAudioCtx(); playLossSound(); });
+
+        document.querySelectorAll('.play-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (session.active) { showNotification('मोड बदलने के लिए पहले सेशन STOP करें।', 'warning'); return; }
+                session.playType = this.dataset.playtype;
+                document.querySelectorAll('.play-type-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderMoneyPanel();
+                showNotification(`मोड चुना गया: ${session.playType === 'SIZE' ? 'BIG / SMALL' : 'COLOR (RED / GREEN)'}`, 'win');
+            });
+        });
+
+        document.querySelectorAll('.amt-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                if (session.active) { showNotification('बजट बदलने के लिए पहले सेशन STOP करें।', 'warning'); return; }
+                configureMoneyPanel(Number(chip.dataset.amt));
+            });
+        });
+
+        document.getElementById('applyCustomMoneyBtn').addEventListener('click', () => {
+            if (session.active) { showNotification('बजट बदलने के लिए पहले सेशन STOP करें।', 'warning'); return; }
+            configureMoneyPanel(Number(document.getElementById('customMoneyInput').value));
+        });
+
+        document.getElementById('startWinningBtn').addEventListener('click', toggleWinningSession);
+        document.getElementById('chatFab').addEventListener('click', () => document.getElementById('appShell').classList.add('chat-open'));
+        document.getElementById('closeChatBtn').addEventListener('click', () => document.getElementById('appShell').classList.remove('chat-open'));
+
+        document.getElementById('clearChatBtn').addEventListener('click', () => {
+            chatConversation = [];
+            document.getElementById('chatMessages').innerHTML = '';
+            appendChatMessage('bot', 'नई चैट शुरू हो गई! बोलो भाई, क्या हाल हैं? कोई भी बात करो या अपना अमाउंट बताओ।');
+        });
+
+        document.getElementById('chatSendBtn').addEventListener('click', sendUserChatMessage);
+        document.getElementById('chatUserInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendUserChatMessage(); });
+
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const newMode = this.dataset.mode;
+                if (newMode === activeMode) return;
+                activeMode = newMode;
+                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('activeModeTitle').textContent = `WinGo ${MODES[activeMode].label} · Quant AI`;
+                document.getElementById('historyModeLabel').textContent = `${activeMode} Prediction History`;
+                updateClockAndTimer();
+                renderMoneyPanel();
+                renderLiveSessionStats();
+                renderHistoryTab();
+                syncAndAnalyze(true);
+            });
+        });
+
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+
+        document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+            historyByMode[activeMode] = [];
+            lastResolvedByMode[activeMode] = null;
+            currentPredByMode[activeMode] = null;
+            saveHistory();
+            renderHistoryTab();
+            showNotification(`${activeMode} की हिस्ट्री रीसेट हो गई।`, 'warning');
+            syncAndAnalyze(true);
+        });
+
+        // ─── INIT ───
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateClockAndTimer();
+            renderHistoryTab();
+            appendChatMessage(
+                'bot',
+                'नमस्ते दोस्त! WinGo Bot Pro लोड हो गया है। ✨\n' +
+                'अपना अमाउंट चुनकर START WINNING दबाएं—जब तक ₹1 से कम नहीं होता, AI बचे बैलेंस से खुद नई स्ट्रेटजी बनाता रहेगा।'
+            );
+            syncAndAnalyze(true);
+            setInterval(() => syncAndAnalyze(false), 4000);
+        });
+    </script>
+</body>
+</html>
